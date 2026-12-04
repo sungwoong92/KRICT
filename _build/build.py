@@ -317,14 +317,10 @@ team = f'''<style>
 .m{{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}}
 .m img.av{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:14px;display:block}}
 img.av{{width:100%;height:auto;object-fit:cover;display:block}}
-.cv{{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);border-top:1px solid var(--line);padding-top:32px}}
-@media(max-width:860px){{.cv{{grid-template-columns:1fr}}}}
-.cvc h3{{font-size:20px;margin-bottom:6px}}
-.tl{{list-style:none;padding:0;margin:0}}
-.tl li{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}}
-.tl time{{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}}
-.tl b{{display:block;font-weight:600}}.tl .org{{display:block}}.tl .x{{display:block;font-size:14px;color:var(--mute);margin-top:2px}}
-@media(max-width:520px){{.tl li{{grid-template-columns:1fr;gap:2px}}}}
+.cvs{{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px}}
+@media(max-width:620px){{.cvs{{grid-template-columns:1fr}}}}
+.cvs h3{{font-size:16px;margin-bottom:6px}}.cvs ul{{list-style:none;padding:0;margin:0;font-size:15px}}
+.cvs li{{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:5px 0}}.cvs li span{{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums;padding-top:1px}}
 .m .av{{width:64px;font-size:22px;border-radius:12px;margin-bottom:14px}}
 .m h3{{margin-bottom:2px}}
 .m .r{{color:var(--v);font-weight:600;font-size:14px}}
@@ -342,15 +338,15 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
+<div class="cvs"><div><h3>Experience</h3><ul>
+<li><span>2024–</span>Senior Researcher, KRICT</li>
+<li><span>2023–24</span>Senior Researcher, POSCO-RIST</li>
+<li><span>2022–23</span>Staff Engineer, Samsung Electronics Semiconductor R&amp;D Center</li>
+<li><span>2021–23</span>Postdoc, SKKU &amp; SNU</li>
+<li><span>2018–19</span>Research Intern, KIST</li>
+</ul></div><div><h3>Education</h3><ul><li><span>2021</span>Ph.D., Seoul National University</li></ul></div></div>
 <div class="ri"><h3>Research interests</h3><ol>{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ol></div>
 </div>
-</div>
-</div></section>
-<section class="band" style="padding-top:0"><div class="wrap">
-<div class="cv">
-<div class="cvc"><h3>Career</h3><ol class="tl">{''.join(f'<li><time>{d}</time><div><b>{r}</b><span class="org">{o}</span><span class="x">{x}</span></div></li>' for d,r,o,x in CAREER)}</ol></div>
-<div class="cvc"><h3>Education</h3><ol class="tl">{''.join(f'<li><time>{d}</time><div><b>{r}</b><span class="org">{o}</span><span class="x">{x}</span></div></li>' for d,r,o,x in EDUCATION)}</ol>
-<h3 style="margin-top:32px">Awards</h3><ol class="tl">{''.join(f'<li><time>{d}</time><div><b>{r}</b><span class="x">{x}</span></div></li>' for d,r,x in AWARDS)}</ol></div>
 </div>
 </div></section>
 <section class="band panel"><div class="wrap">
