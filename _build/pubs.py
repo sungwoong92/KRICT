@@ -79,4 +79,8 @@ METRICS = {
  "Skinlike disposable": ("8.5","Materials Science","9.1","Q1"),
  "Rotating triboelectric": ("13.1","Physics","3.9","Q1"),
  "Fabrication of a quasicrystal": ("5.5","Physics","14","Q1"),
+ "A review on van der Waals": ("1.3","Materials Science (ESCI)","—","ESCI"),
+ "Synthesis of large-scale": ("—","KCI","—","KCI"),
+ "Review of the direct laser": ("—","KCI","—","KCI"),
+ "Facile inkjet": ("—","Chemistry (SCIE)","—","SCIE"),
 }

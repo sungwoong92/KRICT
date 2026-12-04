@@ -2,7 +2,7 @@ import html, re, pathlib
 from pubs import INPREP, REVIEW, Y2026, Y2025, BEFORE, GROUP, METRICS
 from content import *
 
-OUT = pathlib.Path('/home/claude/site')
+OUT = pathlib.Path(__file__).resolve().parent.parent
 NAME = 'MMPL'
 FULL = 'Mix-and-Match Processing Lab'
 TAG = 'Non-equilibrium materials processing with laser, plasma, and beyond'
@@ -24,7 +24,8 @@ PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team')
 FAVICON = ('data:image/svg+xml,' + re.sub(r'\s+',' ',mark().replace('var(--v)','%234b22e8').replace('var(--film)','%23121418').replace('var(--o)','%23f2541b').replace('class=""','xmlns="http://www.w3.org/2000/svg"')).replace('"',"'"))
 
 def page(fname, title, body, desc):
-    nav = ''.join(f'<a href="{f}"{" aria-current=\"page\"" if f==fname else ""}>{t}</a>' for f,t in PAGES)
+    cur = 'data.html' if fname=='dataset.html' else fname
+    nav = ''.join(f'<a href="{f}"{" aria-current=\"page\"" if f==cur else ""}>{t}</a>' for f,t in PAGES)
     return f'''<!DOCTYPE html>
 <html lang="{LANG.get(fname, "en")}">
 <head>
@@ -137,8 +138,12 @@ def pub_li(p):
     mt = ''
     if m:
         IF, cat, pct, q = m
-        mt = (f'<p class="pm"><span class="if">IF {IF}</span><span class="q {q.lower()}">{q}</span>'
-              f'<span class="jcr">JCR top {pct}% · {html.escape(cat)}</span></p>')
+        if pct!='—':
+            mt = (f'<p class="pm"><span class="if">IF {IF}</span><span class="q {q.lower()}">{q}</span>'
+                  f'<span class="jcr">JCR top {pct}% · {html.escape(cat)}</span></p>')
+        else:
+            mt = (f'<p class="pm">' + (f'<span class="if">IF {IF}</span>' if IF!='—' else '') +
+                  f'<span class="jcr">{html.escape(cat)}</span></p>')
     return f'<li><p class="pt">{html.escape(t)}{tg}</p><p class="pv"><i>{html.escape(venue)}</i>{det}</p>{mt}<p class="pa">{bold_group(au)}</p></li>'
 
 # ---------- HOME ----------
@@ -198,13 +203,12 @@ home = f'''<style>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="sec-h"><h2>Selected work as first or corresponding author</h2><a href="publications.html">All publications →</a></div>
+<div class="sec-h"><h2>Research highlights</h2><a href="publications.html">All publications →</a></div>
 <div class="feat">
 <article><span class="tag hot">Inside cover</span> <span class="tag">Corresponding author</span><h3 style="margin-top:12px">Laser-induced photothermal conversion to hemispherical MoS₂</h3><p class="j"><i>Advanced Science</i> 12, e13887 (2025) · the lab’s first paper</p><p>Domes of MoS₂ written by light make a non-contact, self-powered image sensor.</p></article>
 <article><span class="tag">First author</span><h3 style="margin-top:12px">Photothermally crumpled MoS₂ as an omnidirectionally stretchable platform</h3><p class="j"><i>Small Methods</i> 6, 2200116 (2022)</p><p>Laser heating crumples a MoS₂ film into a platform that stretches in every direction.</p></article>
 <article><span class="tag">First author</span><h3 style="margin-top:12px">Layer-selective synthesis of MoS₂ and WS₂ in ambient air</h3><p class="j"><i>ACS Nano</i> 14, 8485 (2020)</p><p>Laser synthesis of TMD layers where they are needed, for customized electronics.</p></article>
 </div>
-<ul class="mine">{''.join(f'<li><span class="t">{html.escape(p[0])}</span><span class="v"><i>{html.escape(p[1])}</i> · {html.escape(p[2])}</span><span class="r">{" · ".join(role(p[3]))}</span></li>' for p in Y2026+Y2025+BEFORE if role(p[3]) and not p[0].startswith(("Laser-induced photothermal","Photothermally crumpled","Layer-selective synthesis")))}</ul>
 </div></section>
 
 <section class="band panel"><div class="wrap">
@@ -222,7 +226,12 @@ home = f'''<style>
 </div></section>'''
 
 # ---------- RESEARCH ----------
-OPFIG={}
+OPFIG={
+ 'erase':fig('research/mapping.png','Photo-mapping response of a laser-patterned SnSe sensor array','Laser-erased SnSe arrays read out as a strain photo-map.'),
+ 'write':fig('research/mos2-tem.png','Cross-sectional TEM of few-layer MoS2 written on SiO2 by laser thermolysis','Few-layer MoS₂ written on SiO₂ by laser thermolysis (TEM).'),
+ 'sculpt':fig('research/wrinkled.png','Laser-crumpled MoS2 film on a flexible substrate','Photothermally crumpled MoS₂ — stretchable in every direction.'),
+ 'weld':fig('research/composites-1.png','Rendering of welded filler networks carrying heat out of a chip package','Welded filler networks route heat out of the package.'),
+}
 research = f'''<style>
 .hub{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:36px 0;border-top:1px solid var(--line)}}
 .hub:nth-child(even) .hf{{order:-1}}
@@ -370,6 +379,30 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 
 # ---------- PUBLICATIONS ----------
 KEY = [p for p in Y2026+Y2025+BEFORE if role(p[3])]
+def metric(p):
+    return next((v for k,v in METRICS.items() if p[0].startswith(k)), None)
+def ifv(p):
+    m=metric(p)
+    try: return float(m[0])
+    except: return -1.0
+def pctv(p):
+    m=metric(p)
+    try: return float(m[2])
+    except: return 999.0
+PUBLISHED = Y2026+Y2025+BEFORE
+def tier(p):
+    x=pctv(p)
+    return 't5' if x<=5 else 't10' if x<=10 else 'q1' if x<=25 else 'q2' if x<=50 else 'oth'
+TIERS=[(k,t,n,sorted([p for p in PUBLISHED if tier(p)==k],key=lambda p:-ifv(p))) for k,t,n in [
+ ('t5','JCR top 5%','Journal in the top 5% of its best Web of Science category.'),
+ ('t10','JCR top 10%','Top 5–10% of the category.'),
+ ('q1','Q1','Top 10–25% of the category.'),
+ ('q2','Q2','Top 25–50% of the category.'),
+ ('oth','Other venues','ESCI, KCI and SCIE journals without a listed rank.')]]
+TIERS += [('t-review','Under review','Not yet ranked.',REVIEW),('t-prep','In preparation','Not yet ranked.',INPREP)]
+NQ1=sum(1 for p in PUBLISHED if pctv(p)<=25); NT10=sum(1 for p in PUBLISHED if pctv(p)<=10)
+NFC=sum(1 for p in PUBLISHED if role(p[3])); TOPIF=max(ifv(p) for p in PUBLISHED)
+AVGIF=sum(ifv(p) for p in PUBLISHED if ifv(p)>0)/sum(1 for p in PUBLISHED if ifv(p)>0)
 groups = [('prep','In preparation',INPREP),('review','Under review',REVIEW),('y2026','2026',Y2026),('y2025','2025',Y2025),('before','Before KRICT (2017–2024)',BEFORE)]
 pubs = f'''<style>
 .jump{{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}}
@@ -397,15 +430,22 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 .pg.key{{background:var(--panel);border-radius:18px;padding:4px clamp(16px,3vw,32px) 12px;margin-top:32px}}.pg.key h2{{padding-top:28px}}
 .pg.key ol.pl li:last-child{{border-bottom:0}}
 .empty{{padding:24px 0;color:var(--mute);display:none}}
+.view{{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-top:28px}}
+.view button{{border:0;background:none;padding:0 20px;min-height:44px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}}
+.view button[aria-selected=true]{{background:var(--ink);color:var(--bg)}}
+.tn{{font-size:14px;color:var(--mute);margin:0 0 4px}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
-<p>Group members in bold · † equal contribution · * corresponding author · IF and JCR rank as of publication</p>
+<p>Group members in bold · † equal contribution · * corresponding author. IF and JCR category rank are those of the journal in the year of publication (Clarivate Journal Citation Reports); sorted by JCR rank, then by IF.</p>
+<div class="stats"><div><b>{len(PUBLISHED)}</b><span>published papers</span></div><div><b>{NQ1}</b><span>in JCR Q1</span></div><div><b>{NT10}</b><span>in JCR top 10%</span></div><div><b>{NFC}</b><span>as first or corresponding author</span></div><div><b>{TOPIF:g}</b><span>highest IF</span></div><div><b>{AVGIF:.1f}</b><span>mean IF</span></div></div>
 
-<nav class="jump" aria-label="Jump to year">{''.join(f'<a href="#{i}">{t}</a>' for i,t,_ in groups)}</nav>
+<nav class="jump" aria-label="Jump to rank">{''.join(f'<a href="#{i}">{t}</a>' for i,t,n,L in TIERS if L)}</nav>
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
 </div></section>
 <section style="padding-bottom:64px"><div class="wrap">
-{''.join(f'<div class="pg" id="{i}"><h2>{t}</h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}
+<div class="view" role="tablist" aria-label="정렬"><button type="button" role="tab" id="vb-jcr" aria-selected="true" data-v="jcr">JCR rank</button><button type="button" role="tab" id="vb-year" aria-selected="false" data-v="year">Year</button></div>
+<div id="v-jcr">{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><p class="tn">{n}</p><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,n,L in TIERS if L)}</div>
+<div id="v-year" hidden>{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}</div>
 <p class="empty" id="none">No papers match that search.</p>
 </div></section>
 <script>{{
@@ -415,6 +455,7 @@ q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;
 for(const li of items){{const hit=!v||li.textContent.toLowerCase().includes(v);li.hidden=!hit;if(hit)n++}}
 for(const g of document.querySelectorAll('.pg')){{g.hidden=![...g.querySelectorAll('li')].some(l=>!l.hidden)}}
 none.style.display=n?'none':'block'}});
+for(const b of document.querySelectorAll('.view button'))b.addEventListener('click',()=>{{for(const x of document.querySelectorAll('.view button'))x.setAttribute('aria-selected',x===b);document.getElementById('v-jcr').hidden=b.dataset.v!=='jcr';document.getElementById('v-year').hidden=b.dataset.v!=='year'}});
 }}</script>'''
 
 # ---------- NEWS ----------
@@ -520,15 +561,15 @@ data = f'''<style>
 .pv svg.curve{{width:86%;height:auto}}
 .pv .veil{{position:absolute;inset:0;backdrop-filter:blur(6px);background:color-mix(in srgb,var(--bg) 40%,transparent);display:grid;place-items:center;font-weight:600;color:var(--mute)}}
 </style>
-<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal tools and datasets for MMPL members. Access is limited to people invited by the PI.</p></div></section>
+<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal tools and datasets for MMPL members. The simulator and its data inbox open only for people invited by the PI; the dataset guide below is open to everyone.</p></div></section>
 <section class="band"><div class="wrap">
 <article class="lk">
 <div>
 <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Members only</span>
 <h2>Laser Process Simulator</h2>
 <p>Choose a process and a film stack, and the simulator returns the fluence window that reaches the target temperature, with pulse energy, average power and scan speed. It uses a thin-film and interface thermal model — absorption depth, thermal diffusion length, substrate effusivity, Kapitza resistance, heat accumulation and time–temperature equivalence — and can be calibrated with measured thresholds.</p>
-<ul><li>Process recipes for erasing, writing, sculpting, welding and seeding</li><li>Live temperature–fluence curve with the process window</li><li>Calibration with your own threshold data</li></ul>
-<p style="margin-top:22px"><a class="btn" href="{SIM_URL}" rel="noopener">Open simulator (sign-in required)</a></p>
+<ul><li>Process recipes for erasing, writing, sculpting, welding and seeding</li><li>Live temperature–fluence curve with the process window</li><li>Learns from the lab’s uploaded runs: measured thresholds set the calibration factor η and the incubation exponent S for each stack</li></ul>
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open simulator (sign-in required)</a><a class="btn ghost" href="dataset.html">Dataset guide</a></p>
 <p class="mute" style="margin-top:12px;font-size:14px">Opens in Claude. Only members the PI has shared it with can view it. 연구실 구성원은 박성웅 박사에게 접근 권한을 요청하세요.</p>
 </div>
 <div class="pv" aria-hidden="true">
@@ -536,9 +577,61 @@ data = f'''<style>
 <div class="veil">Sign in to view</div>
 </div>
 </article>
+<article class="lk" style="margin-top:22px">
+<div>
+<span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Members only</span>
+<h2>Process dataset — drop your run here</h2>
+<p>Every laser run the lab does becomes one row of a shared dataset. Drag in your Raman or XRD file, photo or PDF, write one line about the conditions, and press upload: Claude fills in the fields and you confirm. The simulator re-fits itself the moment a row is saved.</p>
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open data inbox (inside the simulator)</a><a class="btn ghost" href="dataset.html">What to record</a></p>
+<p class="mute" style="margin-top:12px;font-size:14px">시뮬레이터를 열고 “실험 데이터 올리기”를 누르세요. 올리려면 Contributor 권한이 필요합니다.</p>
+</div>
+<div class="pv" aria-hidden="true"><svg class="curve" viewBox="0 0 400 240"><rect x="40" y="30" width="320" height="180" rx="16" fill="none" stroke="var(--v)" stroke-width="3" stroke-dasharray="10 8"/><path d="M200 150 V80 M170 108 L200 78 L230 108" fill="none" stroke="var(--v)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="160" width="100" height="10" rx="5" fill="var(--o)" opacity=".7"/></svg></div>
+</article>
+</div></section>'''
+
+# ---------- DATASET GUIDE (public) ----------
+FIELDS_SPEC = [
+ ('Run','Required',[('Process','Erase · Write/convert · Sculpt · Weld · Seed','—'),('Date, sample ID','The sample as labelled on the box','—'),('Purpose','One line: what the run tests','—')]),
+ ('Laser','Required',[('Wavelength','355, 532, 1064 or 10 600 nm','nm'),('Pulse width','20 ns for our pulsed lasers; CW for CO₂ CW','ns'),('Repetition rate','At the sample, not the seed oscillator','kHz'),('Beam radius w₀ (1/e²)','From a Liu D² plot if possible; say how it was measured','µm'),('Average power at the sample','Measured after the scanner and window','W'),('Scan speed, hatch, passes','Sets pulses per spot N = 2w₀·f/v','mm/s, µm'),('Focus offset, atmosphere, preheat','z from best focus; air, N₂, Ar or vacuum; stage temperature','mm, °C')]),
+ ('Stack','Required',[('Top film and thickness','Material and state (e.g. ALD a-TiO₂, 30 nm)','nm'),('Interface','Native oxide, thermal oxide, 2D interlayer, transferred film','—'),('Substrate and thickness','p-Si, PI, quartz, soda-lime, sapphire …','µm'),('Optical constants n, k','At the laser wavelength; ellipsometry beats literature','—'),('Irradiation side','Front, or back through the substrate','—')]),
+ ('Result','Required',[('Outcome','No change · modified · crystallized · converted · structured · welded · removed · damaged','—'),('Window position','Below threshold · lower threshold · inside window · upper threshold · over (damage)','—'),('Measured threshold fluence','Peak fluence, single-shot where possible','J/cm²'),('Evidence','Raman, XRD, SEM, OM, XPS, sheet resistance, AFM','—'),('Files','Spectra as CSV, images as PNG/JPG, reports as PDF (≤ 20 MB each)','—')]),
+]
+PRIORITY = [
+ ('Single-shot thresholds for each stack','Five or more pulse energies on one sample; fit D² = 2w₀²·ln(E/E_th). This sets the calibration factor η.'),
+ ('The same threshold at N = 1, 10, 100, 1000','Lets the simulator fit the incubation exponent S, or the activation energy for crystallization.'),
+ ('The upper edge too','A window needs both edges: log the first damaged condition, not only the good ones.'),
+ ('n, k of the film at the laser wavelength','Absorption is the largest single error in the model.'),
+ ('A furnace reference for thermally activated steps','Temperature and time that crystallize the same film in a furnace, plus DSC if available.'),
+]
+dataset = f'''<style>
+.spec{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}}
+@media(max-width:900px){{.spec{{grid-template-columns:1fr}}}}
+.spec section{{border-top:3px solid var(--ink);padding-top:12px}}
+.spec h3{{display:flex;justify-content:space-between;align-items:baseline}}.spec h3 small{{font:600 12.5px Inter,sans-serif;color:var(--o)}}
+.spec table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}}
+.spec td{{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}}.spec td:first-child{{font-weight:600;width:38%}}.spec td:last-child{{white-space:nowrap;color:var(--mute);text-align:right}}
+.flow{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px;counter-reset:s}}
+.flow div{{background:var(--panel);border-radius:14px;padding:18px}}.flow b{{display:block;font:700 26px/1 "Space Grotesk",sans-serif;color:var(--v);margin-bottom:8px}}
+@media(max-width:820px){{.flow{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+.pri{{margin:18px 0 0;padding-left:22px}}.pri li{{margin:10px 0}}.pri span{{display:block;color:var(--mute);font-size:15px}}
+</style>
+<section class="ph"><div class="wrap"><h1>Process dataset</h1>
+<p>What we record for every laser run, so the lab’s process simulator can learn from real thresholds instead of handbook numbers. Uploading takes one line and a file; this page lists what that line should ideally contain.</p>
+<div class="flow"><div><b>1</b>Drop the file — Raman, XRD, image or PDF.</div><div><b>2</b>Write one line: laser, power, speed, stack, what happened.</div><div><b>3</b>Claude fills the fields; you check and save.</div><div><b>4</b>The simulator re-fits η and S for that stack.</div></div>
+<p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open data inbox (members)</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a></p>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Fields</h2>
+<div class="spec">{''.join(f'<section><h3>{h} <small>{r}</small></h3><table>{"".join(f"<tr><td>{a}</td><td>{b}</td><td>{u}</td></tr>" for a,b,u in rows)}</table></section>' for h,r,rows in FIELDS_SPEC)}</div>
+<p class="mute" style="margin-top:16px;font-size:14px">Only the process, wavelength, beam radius, power, stack and outcome are needed to save a row. Everything else sharpens the fit.</p>
+</div></section>
+<section class="band panel"><div class="wrap">
+<h2>Most valuable data</h2>
+<ol class="pri">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in PRIORITY)}</ol>
+<p class="mute" style="margin-top:20px;font-size:14px">Peak fluence F = 2E/(πw₀²) is twice the average fluence; please report peak values. Unpublished results stay inside the members-only inbox and are never shown on this site.</p>
 </div></section>'''
 
 DESC = f'{NAME} ({FULL}) at KRICT: {TAG}.'
-for (f,t),b in zip(PAGES,[home,research,team,pubs,news,data,join]):
+for (f,t),b in zip(PAGES+[('dataset.html','Process dataset')],[home,research,team,pubs,news,data,join,dataset]):
     (OUT/f).write_text(page(f, t if f!='index.html' else FULL, b, DESC))
 print('ok')
