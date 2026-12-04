@@ -356,12 +356,6 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <div class="ri"><h3>Research interests</h3><ol>{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ol></div>
 </div>
 </div>
-<div class="cvg">
-<div><h3>Career</h3><ul class="tlx">{''.join(f'<li><time>{d}</time><div><b>{r}</b>, {o}<span>{x}</span></div></li>' for d,r,o,x in CAREER)}</ul>
-<h3 style="margin-top:28px">Education</h3><ul class="tlx">{''.join(f'<li><time>{d}</time><div><b>{r}</b>, {o}<span>{x}</span></div></li>' for d,r,o,x in EDUCATION)}</ul></div>
-<div><h3>Awards</h3><ul class="tlx">{''.join(f'<li><time>{y}</time><div><b>{a}</b><span>{x}</span></div></li>' for y,a,x in AWARDS)}</ul>
-<h3 style="margin-top:28px">Selected talks</h3><ul class="tlx">{''.join(f'<li><time>{y}</time><div>{t} <span class="tag">{k}</span><span>{w}</span></div></li>' for y,k,t,w in TALKS)}</ul></div>
-</div>
 </div></section>
 <section class="band panel"><div class="wrap">
 <h2>Members</h2>
