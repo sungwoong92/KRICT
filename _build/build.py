@@ -514,7 +514,7 @@ news = f"""<style>
 .ev p{{margin-top:8px;font-size:15px}}
 .ev .nt{{background:var(--panel);display:flex;align-items:flex-start}}
 </style>
-<section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식 — 사람, 논문, 강연, 그리고 가끔의 캠핑. 최신 소식이 위에 있습니다.</p>
+<section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식</p>
 <nav class="jump" aria-label="연도 바로가기" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">{''.join(f'<a class="btn ghost" href="#y{y}" style="min-height:40px">{y}</a>' for y,_ in YEARS)}</nav></div></section>
 <div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2><div class="ev">{"".join(news_item(*it) for it in items)}</div></section>' for y,items in YEARS)}</div>
 """
