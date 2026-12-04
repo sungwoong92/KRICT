@@ -23,6 +23,26 @@ for _e in AUTO:   # newly published papers found by the weekly sync
             if len(_k) > 12 and _norm(_e['title']).startswith(_k): _L.remove(_q)
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
+
+# papers feed the news page: every published paper of a year shows in that year's section, and the newest one on the home page
+def paper_years():
+    out = {y: NEWER[y] for y in NEWER}
+    out[2026] = Y2026; out[2025] = Y2025
+    return out
+def paper_link(t):
+    d = LINKS.get(_norm(t))
+    return f'https://doi.org/{d}' if d and not d.startswith('http') else d
+def _latest_paper():
+    for y in sorted(paper_years(), reverse=True):
+        if paper_years()[y]: return y, paper_years()[y][0]
+    return None, None
+_ly, _lp = _latest_paper()
+if _lp:
+    _t = re.sub('<[^>]+>', '', _lp[0]); _short = _t if len(_t) <= 72 else _t[:70].rsplit(' ', 1)[0] + '…'
+    _u = paper_link(_lp[0])
+    HOME_PAPER = f'<li><time>{_ly}</time><span>논문 게재 — ' + (f'<a href="{html.escape(_u)}" target="_blank" rel="noopener">{html.escape(_short)}</a>' if _u else html.escape(_short)) + f', <i>{html.escape(_lp[1])}</i></span></li>\n'
+else:
+    HOME_PAPER = ''
 NAME = 'MMPL'
 FULL = 'Mix-and-Match Processing Lab'
 TAG = 'Non-equilibrium materials processing with laser, plasma, and beyond'
@@ -39,7 +59,7 @@ def mark(cls=''):
 <circle cx="29.6" cy="42" r="4.4" fill="var(--o)"/></svg>'''
 
 LANG = {'news.html': 'ko', 'join.html': 'ko'}
-PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('join.html','Join us')]
+PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','연구소식'),('join.html','Join us')]
 
 FAVICON = ('data:image/svg+xml,' + re.sub(r'\s+',' ',mark().replace('var(--v)','%234b22e8').replace('var(--film)','%23121418').replace('var(--o)','%23f2541b').replace('class=""','xmlns="http://www.w3.org/2000/svg"')).replace('"',"'"))
 
@@ -198,10 +218,10 @@ home = f'''<style>
 </div></section>
 
 <section class="band panel"><div class="wrap">
-<div class="sec-h"><h2>Life</h2><a href="news.html">연구실 소식 전체 보기 →</a></div>
+<div class="sec-h"><h2>연구소식</h2><a href="news.html">연구소식 전체 보기 →</a></div>
 <ul class="newsl">
-<li><time>2026</time><span>NST–NIMS Joint Workshop in Tsukuba 발표</span></li>
-<li><time>2026.04</time><span>백승원 학생 합류 (UNIST 석사과정)</span></li>
+<li><time>2026.12</time><span><a href="news.html#nela">레이저 공정 시뮬레이터 <b>NELA</b> 개발</a> — 실측과 최신 논문으로 계속 학습하는 연구실 공정 설계 도구</span></li>
+{HOME_PAPER}<li><time>2026.04</time><span>백승원 학생 합류 (UNIST 석사과정)</span></li>
 <li><time>2025.12</time><span>연구실 첫 논문 — C.-J. Kim et al., <i>Adv. Sci.</i>, Inside Front Cover 선정</span></li>
 </ul>
 </div></section>
@@ -460,8 +480,14 @@ none.style.display=n?'none':'block'}});
 # ---------- NEWS ----------
 # Each year: newest first, in the order of the old site's LIFE / 2026 pages.
 # (date or '', tag, text, [photos])
+NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Authoring)는 MMPL이 직접 만든 레이저 공정 설계 도구입니다. '
+  '공정과 박막 적층을 고르면 막·계면·기판의 빛 흡수와 열을 함께 풀어, 목표 온도에 닿는 공정 창과 연구실 장비의 파워·반복률·스캔 속도 레시피를 바로 제시합니다.'
+  '</p><p>연구실에서 쌓이는 실측과 최신 논문을 계속 학습해 예측이 점점 정확해지고, 원하는 결과에서 거꾸로 레이저와 조건을 찾는 역설계, 반응·결정상 예측, 민감도 분석, Origin용 데이터 내보내기까지 한 화면에서 이어집니다. '
+  '지우기·쓰기·조형·웰딩·시딩 다섯 공정을 하나로 묶는 MMPL의 플랫폼이 이제 계산에서도 시작됩니다.'
+  '</p><p class="cr">연구실 내부 도구로 운영합니다 · 만든 사람 박성웅 · 함께한 사람 박채현, 이승훈, 오성연, 백승원')
 YEARS = [
  ('2026', [
+  ('2026.12','개발',NELA_TEXT,['nela-2026-12.jpg'],'nela'),
   ('2026.04','합류','백승원 학생이 연구실에 합류했습니다. (UNIST 석사과정, ALD·박막 치밀화)',[]),
   ('2026.03','합류','박채현 연구원이 연구실에 합류했습니다. (석사후연구원, 필러 웰딩·방열)',[]),
   ('2026.02','합류','오성연 학생이 연구실에 합류했습니다. (고려대 석사과정, 마이크로·나노 구조)',[]),
@@ -491,14 +517,29 @@ YEARS = [
  ]),
 ]
 
-def news_item(d,k,t,ims):
+def news_item(d,k,t,ims,feat=None):
     date = f'<time>{d}</time>' if d else ''
+    if feat:
+        alt = 'NELA 레이저 공정 시뮬레이터 첫 화면'
+        return f'<article class="feat" id="{feat}"><div class="shot"><img src="assets/img/news/{ims[0]}" alt="{alt}" loading="lazy"></div><div class="tx"><span class="tag">{k}</span>{date}<p>{t}</p></div></article>'
     if ims:
         alt = html.escape(re.sub('<[^>]+>','',t))
         pics = ''.join(f'<img src="assets/img/news/{i}" alt="{alt}" loading="lazy">' for i in ims)
         return f'<article class="pc"><div class="ph{len(ims)}">{pics}</div><div class="tx"><span class="tag">{k}</span>{date}<p>{t}</p></div></article>'
     return f'<article class="nt"><div class="tx"><span class="tag">{k}</span>{date}<p>{t}</p></div></article>'
 
+# years that only have papers (a new year before any news was written) still get a section
+for _y in sorted(paper_years(), reverse=True):
+    if paper_years()[_y] and str(_y) not in [y for y,_ in YEARS]:
+        YEARS.insert(0, (str(_y), []))
+def papers_block(y):
+    L = paper_years().get(int(y), [])
+    if not L: return ''
+    def li(p):
+        t = html.escape(re.sub('<[^>]+>', '', p[0])); u = paper_link(p[0])
+        tt = f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{t}</a>' if u else t
+        return f'<li>{tt} — <i>{html.escape(p[1])}</i>{(", " + html.escape(p[2])) if p[2] else ""}</li>'
+    return f'<div class="pn"><h3>{y} 논문 {len(L)}편</h3><ul>{"".join(li(p) for p in L)}</ul></div>'
 news = f"""<style>
 .yr{{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}}
 .yr:first-of-type{{border-top:0}}
@@ -513,10 +554,18 @@ news = f"""<style>
 .ev time{{font-size:13px;color:var(--mute);margin-left:8px}}
 .ev p{{margin-top:8px;font-size:15px}}
 .ev .nt{{background:var(--panel);display:flex;align-items:flex-start}}
+.ev .feat{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;border-color:var(--ink)}}
+.ev .feat .shot{{background:var(--panel);padding:14px;border-right:1px solid var(--line)}}
+.ev .feat img{{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);object-fit:contain;min-height:0}}
+.ev .feat .tx{{padding:22px 26px}}.ev .feat p{{font-size:16px;line-height:1.7}}.ev .feat p.cr{{font-size:13px;color:var(--mute)}}
+@media(max-width:820px){{.ev .feat{{grid-template-columns:1fr}}.ev .feat .shot{{border-right:0;border-bottom:1px solid var(--line)}}}}
+.pn{{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--panel)}}
+.pn h3{{font-size:16px;margin:0 0 8px}}
+.pn ul{{margin:0;padding-left:18px;display:grid;gap:6px}}.pn li{{font-size:15px}}.pn li i{{color:var(--mute)}}
 </style>
-<section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식</p>
+<section class="ph"><div class="wrap"><h1>연구소식</h1><p>개발 · 논문 · 연구실 이야기</p>
 <nav class="jump" aria-label="연도 바로가기" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">{''.join(f'<a class="btn ghost" href="#y{y}" style="min-height:40px">{y}</a>' for y,_ in YEARS)}</nav></div></section>
-<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2><div class="ev">{"".join(news_item(*it) for it in items)}</div></section>' for y,items in YEARS)}</div>
+<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2>' + (f'<div class="ev">{"".join(news_item(*it) for it in items if len(it)>4)}</div>' if any(len(it)>4 for it in items) else '') + papers_block(y) + f'<div class="ev" style="margin-top:22px">{"".join(news_item(*it) for it in items if len(it)<5)}</div></section>' for y,items in YEARS)}</div>
 """
 
 # ---------- JOIN ----------
