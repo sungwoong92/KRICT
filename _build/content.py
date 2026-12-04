@@ -13,7 +13,7 @@ INTERESTS = [
 CAREER = [
  ('2024.07 – present', 'Senior Researcher', 'Korea Research Institute of Chemical Technology (KRICT)', 'Thin Film Materials Research Center — low-dimensional composite materials and process platforms'),
  ('2023.08 – 2024.07', 'Senior Researcher', 'Research Institute of Industrial Science & Technology (RIST)', 'Industrial Gas Research Group — new semiconductor materials and chemical processes'),
- ('2023.04 – 2023.06', 'Postdoctoral Researcher', 'Sungkyunkwan University, Precision Bio Research Center', 'Global Fellowship visiting researcher — remote epitaxy and van der Waals stacking (Washington University in St. Louis)'),
+ ('2023.04 – 2023.06', 'Postdoctoral Researcher', 'Sungkyunkwan University, Precision Bio Research Center', 'Global Fellowship researcher — remote epitaxy and van der Waals stacking'),
  ('2022.01 – 2023.03', 'Staff Engineer', 'Samsung Electronics, Semiconductor R&D Center', 'DRAM Process R&D, Diffusion & Implantation — silicon epitaxy and laser/thermal annealing for mass production'),
  ('2021.09 – 2021.12', 'Postdoctoral Researcher', 'Seoul National University', 'Graphene Research Center — stretchable low-dimensional thin films'),
  ('2018.08 – 2019.02', 'Research Intern', 'Korea Institute of Science and Technology (KIST)', 'Functional Composite Materials Center'),
