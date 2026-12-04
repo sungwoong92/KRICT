@@ -44,18 +44,18 @@ TALKS = [
 
 # three research hubs (from the deck's hub slides; staffing details left out)
 HUBS = [
- ('sensor', 'Sensor materials', 'Composition and structure of 2D semiconductors',
-  'Two-dimensional TMDs (MoS₂, WS₂) grown from liquid precursors, with composition tuned continuously across MoS₂–WS₂ alloys to set band gap and triboelectric response together. Laser-written domes, crumples and strained films become self-powered touch, non-contact and photo-mapping sensors, and machine learning closes the loop from prediction to synthesis.',
-  ['Self-powered image sensor from hemispherical MoS₂ — Adv. Sci. 2025', 'WS₂ nano-domes for machine-learning-assisted e-skin (in preparation)', 'UV selective erasing of TMD devices (in preparation)'],
-  'research/nano-structure.png', 'AFM and SEM images of laser-written hemispherical MoS2 domes'),
- ('heat', 'Heat dissipation', 'From mixing fillers to connecting them',
-  'Instead of simply mixing fillers into a polymer, we join low-dimensional carbon and ceramic fillers into continuous, aligned networks with local heat input — laser nano-welding, structuring and redeposition — to route heat anisotropically from hot zones to cold zones in thin composites for packaging.',
+ ('packaging', 'Advanced packaging materials', 'Multi-dimensional composites for extreme environments',
+  'Packaging for extreme environments needs precise control of heat and stress together. We process low-dimensional carbon and ceramic fillers into multi-dimensional composites with anisotropic structure — joining them into continuous, aligned networks with local heat input (laser nano-welding, structuring and redeposition) — so heat is routed from hot zones to cold zones and the thermo-mechanical mismatch of thermal cycling is managed.',
   ['CNT–ceramic polymer composites for heat transfer and insulation — Compos. Part B (submitted)', 'Laser nano-welded 3D thermal networks (in preparation)', 'Laser-structured graphite films for 3D thermal conductivity (in preparation)'],
   'research/heat-transfer.jpg', 'Rendering of heat moving from a hot zone to a cold zone through an aligned filler network'),
- ('lowtemp', 'Low-temperature thin films', 'Deposition at 350 °C and below',
-  'ALD, CVD and sputtering combined with laser seeding and atomic layer annealing reach dense, crystalline films within a very low thermal budget — for ultra-wide-bandgap channels such as Ga₂O₃, high-k dielectrics, sensors and moisture-barrier encapsulation.',
-  ['Phase-selective rutile TiO₂ by laser seeding and ALD (in preparation)', 'Densification by atomic layer annealing for flexible photodetectors (in preparation)', 'Ga₂O₃ thin films for extreme environments (ongoing project)'],
+ ('noneq', 'Non-equilibrium physical chemistry', 'Laser-enabled synthesis of thin films',
+  'We synthesize thin films with lasers from solution-based and dry-processed precursors — 2D materials, dielectric layers and emerging semiconductors. The focus is the mechanism: laser-induced photothermal and pyrolytic reactions, combined with ALD, CVD and atomic layer annealing, that reach dense, crystalline and uniform functional films at wafer scale within a very low thermal budget.',
+  ['Laser-induced photothermal conversion to hemispherical MoS₂ — Adv. Sci. 2025', 'Layer-selective synthesis of MoS₂ and WS₂ in ambient air — ACS Nano 2020', 'Phase-selective rutile TiO₂ by laser seeding and ALD (in preparation)'],
   'research/noneq-1.png', 'Simulated energy distribution in a Au/SnSe/PI thin-film stack under irradiation'),
+ ('devices', 'Devices', 'From film properties to device performance',
+  'We design and fabricate transistors and diodes on the films we make, and link thin-film properties — crystallinity, density, interfaces and strain — to device performance for next-generation electronics, including ultra-wide-bandgap channels such as Ga₂O₃, high-k dielectrics and moisture-barrier encapsulation.',
+  ['Photothermally crumpled MoS₂ transistor arrays, omnidirectionally stretchable — Small Methods 2022', 'Densification by atomic layer annealing for flexible devices (in preparation)', 'Ga₂O₃ thin films for extreme environments (ongoing project)'],
+  'research/devices-2.png', 'Transistor array of crumpled MoS2: on-current maps under omnidirectional strain'),
 ]
 
 FACILITIES = [

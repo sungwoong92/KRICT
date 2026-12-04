@@ -212,6 +212,7 @@ research = f'''<style>
 .hub .sub{{color:var(--mute);font-size:17px;margin-bottom:14px}}
 .hub ul{{margin:16px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}}.hub li{{margin-bottom:4px}}
 .hub .hf img{{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#000;border:1px solid var(--line)}}
+.hub#devices .hf img{{object-fit:contain;background:#fff;padding:14px}}
 @media(max-width:820px){{.hub{{grid-template-columns:1fr}}.hub:nth-child(even) .hf{{order:0}}}}
 .ints{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}}
 .ints div{{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:500}}
