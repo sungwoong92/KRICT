@@ -547,6 +547,7 @@ join = f'''<style>
 
 # ---------- DATA (members only) ----------
 SIM_URL = 'https://claude.ai/artifact/NydsUSCGh9HL2pYsK8RH1R'
+SIM_LOCAL = 'sim/index.html'
 data = f'''<style>
 .lk{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);background:var(--panel)}}
 @media(max-width:820px){{.lk{{grid-template-columns:1fr}}}}
@@ -558,7 +559,7 @@ data = f'''<style>
 .pv svg.curve{{width:86%;height:auto}}
 .pv .veil{{position:absolute;inset:0;backdrop-filter:blur(6px);background:color-mix(in srgb,var(--bg) 40%,transparent);display:grid;place-items:center;font-weight:600;color:var(--mute)}}
 </style>
-<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal tools and datasets for MMPL members. The simulator and its data inbox open only for people invited by the PI; the dataset guide below is open to everyone.</p></div></section>
+<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal tools and datasets for MMPL members. The simulator opens with the lab password; the dataset guide below is open to everyone.</p></div></section>
 <section class="band"><div class="wrap">
 <article class="lk">
 <div>
@@ -566,21 +567,21 @@ data = f'''<style>
 <h2>Laser Process Simulator</h2>
 <p>Choose a process and a film stack, and the simulator returns the fluence window that reaches the target temperature, with pulse energy, average power and scan speed. It uses a thin-film and interface thermal model — absorption depth, thermal diffusion length, substrate effusivity, Kapitza resistance, heat accumulation and time–temperature equivalence — and can be calibrated with measured thresholds.</p>
 <ul><li>Process recipes for erasing, writing, sculpting, welding and seeding</li><li>Live temperature–fluence curve with the process window</li><li>Learns from the lab’s uploaded runs: measured thresholds set the calibration factor η and the incubation exponent S for each stack</li></ul>
-<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open simulator (sign-in required)</a><a class="btn ghost" href="dataset.html">Dataset guide</a></p>
-<p class="mute" style="margin-top:12px;font-size:14px">Opens in Claude. Only members the PI has shared it with can view it. 연구실 구성원은 박성웅 박사에게 접근 권한을 요청하세요.</p>
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_LOCAL}">Open simulator (password)</a><a class="btn ghost" href="dataset.html">Dataset guide</a></p>
+<p class="mute" style="margin-top:12px;font-size:14px">Runs in the browser, no account needed. 비밀번호는 박성웅 박사에게 받으세요. 공유 업로드·자동 학습이 되는 <a href="{SIM_URL}" rel="noopener">Claude 버전</a>도 그대로 쓸 수 있습니다.</p>
 </div>
 <div class="pv" aria-hidden="true">
 <svg class="curve" viewBox="0 0 400 240"><rect x="150" y="20" width="110" height="190" fill="var(--o)" opacity=".14"/><path d="M20 210 C120 205 170 150 220 95 S320 30 380 22" fill="none" stroke="var(--v)" stroke-width="4"/><line x1="20" y1="210" x2="380" y2="210" stroke="var(--line)" stroke-width="2"/><line x1="20" y1="20" x2="20" y2="210" stroke="var(--line)" stroke-width="2"/></svg>
-<div class="veil">Sign in to view</div>
+<div class="veil">Password required</div>
 </div>
 </article>
 <article class="lk" style="margin-top:22px">
 <div>
 <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Members only</span>
-<h2>Process dataset — drop your run here</h2>
-<p>Every laser run the lab does becomes one row of a shared dataset. Drag in your Raman or XRD file, photo or PDF, write one line about the conditions, and press upload: Claude fills in the fields and you confirm. The simulator re-fits itself the moment a row is saved.</p>
-<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open data inbox (inside the simulator)</a><a class="btn ghost" href="dataset.html">What to record</a></p>
-<p class="mute" style="margin-top:12px;font-size:14px">시뮬레이터를 열고 “실험 데이터 올리기”를 누르세요. 올리려면 Contributor 권한이 필요합니다.</p>
+<h2>Process dataset — load your runs</h2>
+<p>Every laser run the lab does becomes one row of the dataset. Fill the CSV template (one row per run) and load it in the simulator’s “데이터·학습” tab: measured thresholds set the calibration factor η and the incubation exponent S, outcome values are fitted against fluence, and the runs appear on the process map.</p>
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_LOCAL}#data">Load data in the simulator</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a><a class="btn ghost" href="dataset.html">What to record</a></p>
+<p class="mute" style="margin-top:12px;font-size:14px">불러온 데이터는 각자의 브라우저에만 저장됩니다. 연구실 전체가 같은 데이터로 학습하려면 CSV를 한 파일로 모아 공유하세요.</p>
 </div>
 <div class="pv" aria-hidden="true"><svg class="curve" viewBox="0 0 400 240"><rect x="40" y="30" width="320" height="180" rx="16" fill="none" stroke="var(--v)" stroke-width="3" stroke-dasharray="10 8"/><path d="M200 150 V80 M170 108 L200 78 L230 108" fill="none" stroke="var(--v)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="160" width="100" height="10" rx="5" fill="var(--o)" opacity=".7"/></svg></div>
 </article>
@@ -614,9 +615,9 @@ dataset = f'''<style>
 .pri{{margin:18px 0 0;padding-left:22px}}.pri li{{margin:10px 0}}.pri span{{display:block;color:var(--mute);font-size:15px}}
 </style>
 <section class="ph"><div class="wrap"><h1>Process dataset</h1>
-<p>What we record for every laser run, so the lab’s process simulator can learn from real thresholds instead of handbook numbers. Uploading takes one line and a file; this page lists what that line should ideally contain.</p>
-<div class="flow"><div><b>1</b>Drop the file — Raman, XRD, image or PDF.</div><div><b>2</b>Write one line: laser, power, speed, stack, what happened.</div><div><b>3</b>Claude fills the fields; you check and save.</div><div><b>4</b>The simulator re-fits the window and learns how the outcome follows fluence.</div></div>
-<p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_URL}" rel="noopener">Open data inbox (members)</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a></p>
+<p>What we record for every laser run, so the lab’s process simulator can learn from real thresholds instead of handbook numbers. Each run is one row of the CSV template; this page lists what that row should ideally contain.</p>
+<div class="flow"><div><b>1</b>Download the CSV template.</div><div><b>2</b>Add one row per run: laser, power, speed, stack, where it fell in the window.</div><div><b>3</b>Open the simulator with the lab password and load the CSV in “데이터·학습”.</div><div><b>4</b>The simulator re-fits the window and learns how the outcome follows fluence.</div></div>
+<p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_LOCAL}#data">Load data in the simulator</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a></p>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Fields</h2>

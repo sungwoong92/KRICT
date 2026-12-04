@@ -39,9 +39,9 @@
 .pri{margin:18px 0 0;padding-left:22px}.pri li{margin:10px 0}.pri span{display:block;color:var(--mute);font-size:15px}
 </style>
 <section class="ph"><div class="wrap"><h1>Process dataset</h1>
-<p>What we record for every laser run, so the lab’s process simulator can learn from real thresholds instead of handbook numbers. Uploading takes one line and a file; this page lists what that line should ideally contain.</p>
-<div class="flow"><div><b>1</b>Drop the file — Raman, XRD, image or PDF.</div><div><b>2</b>Write one line: laser, power, speed, stack, what happened.</div><div><b>3</b>Claude fills the fields; you check and save.</div><div><b>4</b>The simulator re-fits the window and learns how the outcome follows fluence.</div></div>
-<p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://claude.ai/artifact/NydsUSCGh9HL2pYsK8RH1R" rel="noopener">Open data inbox (members)</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a></p>
+<p>What we record for every laser run, so the lab’s process simulator can learn from real thresholds instead of handbook numbers. Each run is one row of the CSV template; this page lists what that row should ideally contain.</p>
+<div class="flow"><div><b>1</b>Download the CSV template.</div><div><b>2</b>Add one row per run: laser, power, speed, stack, where it fell in the window.</div><div><b>3</b>Open the simulator with the lab password and load the CSV in “데이터·학습”.</div><div><b>4</b>The simulator re-fits the window and learns how the outcome follows fluence.</div></div>
+<p style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="sim/index.html#data">Load data in the simulator</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a></p>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Fields</h2>
