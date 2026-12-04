@@ -1,6 +1,26 @@
 import html, re, pathlib
 from pubs import INPREP, REVIEW, Y2026, Y2025, BEFORE, GROUP, METRICS
 from content import *
+import json as _json
+_H = pathlib.Path(__file__).resolve().parent
+LINKS = _json.loads((_H/'pubs_links.json').read_text()) if (_H/'pubs_links.json').exists() else {}
+AUTO = _json.loads((_H/'pubs_auto.json').read_text()) if (_H/'pubs_auto.json').exists() else []
+def _norm(t):
+    t = re.sub(r'<[^>]+>', '', t or '')
+    t = t.replace('₂','2').replace('₃','3').replace('₄','4').replace('₀','0').replace('–','-').replace('…','')
+    return re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
+NEWER = {}
+for _e in AUTO:   # newly published papers found by the weekly sync
+    if _e.get('doi'): LINKS[_norm(_e['title'])] = _e['doi']
+    _p = (_e['title'], _e['venue'], _e['details'], _e['authors'], [])
+    if _e['year'] == 2026: Y2026.insert(0, _p)
+    elif _e['year'] == 2025: Y2025.insert(0, _p)
+    elif _e['year'] > 2026: NEWER.setdefault(_e['year'], []).append(_p)
+    # a manuscript that was under review / in preparation is now published: drop the old entry
+    for _L in (REVIEW, INPREP):
+        for _q in list(_L):
+            _k = _norm(_q[0])
+            if len(_k) > 12 and _norm(_e['title']).startswith(_k): _L.remove(_q)
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
 NAME = 'MMPL'
@@ -50,8 +70,9 @@ def page(fname, title, body, desc):
 <footer><div class="wrap">
 <div><strong>{NAME} · {FULL}</strong>{TAG}.</div>
 <div><strong>Address</strong>Thin Film Materials Research Center, Bldg N1, Room 312<br>Korea Research Institute of Chemical Technology (KRICT)<br>141 Gajeong-ro, Yuseong-gu, Daejeon 34114, Korea</div>
-<div><strong>Contact</strong>Sungwoong Park, Ph.D.<br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
+<div><strong>Contact</strong><span class="nw">Sungwoong Park, Ph.D.</span><br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
 </div></footer>
+<script src="assets/laser.js" defer></script>
 </body>
 </html>
 '''
@@ -103,6 +124,7 @@ def role(au):
 
 def pub_li(p):
     t, venue, det, au, tags = p
+    doi = LINKS.get(_norm(t))
     tg = ''.join(f' <span class="tag hot">{x}</span>' for x in tags) + ''.join(f' <span class="tag role">{x}</span>' for x in role(au))
     det = f' · {html.escape(det)}' if det else ''
     m = next((v for k,v in METRICS.items() if t.startswith(k)), None)
@@ -116,7 +138,8 @@ def pub_li(p):
             mt = (f'<p class="pm">' + (f'<span class="if">IF {IF}</span>' if IF!='—' else '') +
                   (f'<span class="q {q.lower()}">{q}</span>' if q.startswith('Q') else '') +
                   f'<span class="jcr">{"JCR · " if q.startswith("Q") else ""}{html.escape(cat)}</span></p>')
-    return f'<li><p class="pt">{html.escape(t)}{tg}</p><p class="pv"><i>{html.escape(venue)}</i>{det}</p>{mt}<p class="pa">{bold_group(au)}</p></li>'
+    tt = f'<a class="pl-a" href="https://doi.org/{html.escape(doi)}" target="_blank" rel="noopener">{html.escape(t)}</a>' if doi else html.escape(t)
+    return f'<li><p class="pt">{tt}{tg}</p><p class="pv"><i>{html.escape(venue)}</i>{det}</p>{mt}<p class="pa">{bold_group(au)}</p></li>'
 
 # ---------- HOME ----------
 home = f'''<style>
@@ -172,15 +195,6 @@ home = f'''<style>
 <div class="sec-h"><h2>Five operations, one platform</h2><a href="research.html">How we combine them →</a></div>
 <div class="verbs">{''.join(f'<a href="research.html#{k}">{verb_icon(k)}<b>{n}</b><span>{SHORT[k]}</span></a>' for k,n,d,_ in VERBS)}</div>
 {fig('research/process-mix-match.png','Process Mix and Match: erasing, writing/converting, structuring and seeding joined in one processing platform','Process Mix &amp; Match — discrete processing steps joined into one platform.','wide')}
-</div></section>
-
-<section class="band"><div class="wrap">
-<div class="sec-h"><h2>Research highlights</h2><a href="publications.html">All publications →</a></div>
-<div class="feat">
-<article><span class="tag hot">Inside cover</span> <span class="tag">Corresponding author</span><h3 style="margin-top:12px">Laser-induced photothermal conversion to hemispherical MoS₂</h3><p class="j"><i>Advanced Science</i> 12, e13887 (2025) · the lab’s first paper</p><p>Domes of MoS₂ written by light make a non-contact, self-powered image sensor.</p></article>
-<article><span class="tag">First author</span><h3 style="margin-top:12px">Photothermally crumpled MoS₂ as an omnidirectionally stretchable platform</h3><p class="j"><i>Small Methods</i> 6, 2200116 (2022)</p><p>Laser heating crumples a MoS₂ film into a platform that stretches in every direction.</p></article>
-<article><span class="tag">First author</span><h3 style="margin-top:12px">Layer-selective synthesis of MoS₂ and WS₂ in ambient air</h3><p class="j"><i>ACS Nano</i> 14, 8485 (2020)</p><p>Laser synthesis of TMD layers where they are needed, for customized electronics.</p></article>
-</div>
 </div></section>
 
 <section class="band panel"><div class="wrap">
@@ -337,7 +351,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <img class="pip" src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park">
 <div>
 <p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Principal Investigator</p>
-<h2 style="font-size:clamp(24px,2.4vw,32px);overflow-wrap:anywhere">Sungwoong Park, Ph.D.</h2>
+<h2 style="font-size:clamp(24px,2.4vw,32px)"><span class="nw">Sungwoong Park,</span> <span class="nw">Ph.D.</span></h2>
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
@@ -365,7 +379,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 </div></section>'''
 
 # ---------- PUBLICATIONS ----------
-KEY = [p for p in Y2026+Y2025+BEFORE if role(p[3])]
+KEY = [p for p in [q for y in NEWER for q in NEWER[y]]+Y2026+Y2025+BEFORE if role(p[3])]
 def metric(p):
     return next((v for k,v in METRICS.items() if p[0].startswith(k)), None)
 def ifv(p):
@@ -376,7 +390,7 @@ def pctv(p):
     m=metric(p)
     try: return float(m[2])
     except: return 999.0
-PUBLISHED = Y2026+Y2025+BEFORE
+PUBLISHED = [p for y in sorted(NEWER,reverse=True) for p in NEWER[y]]+Y2026+Y2025+BEFORE
 def tier(p):
     x=pctv(p)
     return 't5' if x<=5 else 't10' if x<=10 else 'q1' if x<=25 else 'q2' if x<=50 else 'oth'
@@ -390,7 +404,7 @@ TIERS += [('t-review','Under review','Not yet ranked.',REVIEW),('t-prep','In pre
 NQ1=sum(1 for p in PUBLISHED if pctv(p)<=25); NT10=sum(1 for p in PUBLISHED if pctv(p)<=10)
 NFC=sum(1 for p in PUBLISHED if role(p[3])); TOPIF=max(ifv(p) for p in PUBLISHED)
 AVGIF=sum(ifv(p) for p in PUBLISHED if ifv(p)>0)/sum(1 for p in PUBLISHED if ifv(p)>0)
-groups = [('prep','In preparation',INPREP),('review','Under review',REVIEW),('y2026','2026',Y2026),('y2025','2025',Y2025),('before','Before KRICT (2017–2024)',BEFORE)]
+groups = [('prep','In preparation',INPREP),('review','Under review',REVIEW)]+[(f'y{y}',str(y),NEWER[y]) for y in sorted(NEWER,reverse=True)]+[('y2026','2026',Y2026),('y2025','2025',Y2025),('before','Before KRICT (2017–2024)',BEFORE)]
 pubs = f'''<style>
 .jump{{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}}
 .jump a{{padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}}
@@ -403,6 +417,7 @@ pubs = f'''<style>
 ol.pl{{list-style:none;margin:0;padding:0}}
 ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 .pt{{font-weight:600;font-size:17px;line-height:1.4}}
+.pl-a{{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--v),var(--v));background-size:0 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s}}.pl-a:hover,.pl-a:focus-visible{{color:var(--v);background-size:100% 1.5px}}.pl-a::after{{content:' ↗';font-size:.8em;color:var(--mute)}}
 .pv{{font-size:15px;color:var(--ink);margin-top:4px}}
 .pa{{font-size:14px;color:var(--mute);margin-top:4px}}
 .pm{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600}}
@@ -524,7 +539,7 @@ join = f'''<style>
 </div>
 <div class="contact">
 <div><h2>문의</h2><p style="margin-top:12px">궁금한 사항은 이메일로 자유롭게 상담 문의해 주세요.</p><p style="margin-top:20px"><a class="btn" href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a></p><p class="mute" style="margin-top:14px;font-size:14px">International applicants are welcome to write in English.</p></div>
-<div><p><strong>박성웅 박사 (Sungwoong Park, Ph.D.)</strong></p><p class="mute" style="margin-top:6px">한국화학연구원 박막재료연구센터<br>N1동 312호<br>대전광역시 유성구 가정로 141 (34114)<br>Tel. 042-860-7365</p></div>
+<div><p><strong>박성웅 박사 (<span class="nw">Sungwoong Park, Ph.D.</span>)</strong></p><p class="mute" style="margin-top:6px">한국화학연구원 박막재료연구센터<br>N1동 312호<br>대전광역시 유성구 가정로 141 (34114)<br>Tel. 042-860-7365</p></div>
 </div>
 </div></section>'''
 
@@ -587,6 +602,7 @@ PRIORITY = [
 dataset = f'''<style>
 .spec{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}}
 @media(max-width:900px){{.spec{{grid-template-columns:1fr}}}}
+@media(max-width:600px){{.spec tr{{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}}.spec td{{border:0!important;padding:0!important}}.spec td:nth-child(1){{font-weight:600}}.spec td:nth-child(2){{grid-column:1/-1;grid-row:2;color:var(--mute);margin-top:2px}}.spec td:nth-child(3){{grid-column:2;grid-row:1;color:var(--mute);white-space:nowrap}}}}
 .spec section{{border-top:3px solid var(--ink);padding-top:12px}}
 .spec h3{{display:flex;justify-content:space-between;align-items:baseline}}.spec h3 small{{font:600 12.5px Inter,sans-serif;color:var(--o)}}
 .spec table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}}

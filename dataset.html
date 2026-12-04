@@ -28,6 +28,7 @@
 <style>
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
 @media(max-width:900px){.spec{grid-template-columns:1fr}}
+@media(max-width:600px){.spec tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.spec td{border:0!important;padding:0!important}.spec td:nth-child(1){font-weight:600}.spec td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--mute);margin-top:2px}.spec td:nth-child(3){grid-column:2;grid-row:1;color:var(--mute);white-space:nowrap}}
 .spec section{border-top:3px solid var(--ink);padding-top:12px}
 .spec h3{display:flex;justify-content:space-between;align-items:baseline}.spec h3 small{font:600 12.5px Inter,sans-serif;color:var(--o)}
 .spec table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
@@ -56,7 +57,8 @@
 <footer><div class="wrap">
 <div><strong>MMPL · Mix-and-Match Processing Lab</strong>Non-equilibrium materials processing with laser, plasma, and beyond.</div>
 <div><strong>Address</strong>Thin Film Materials Research Center, Bldg N1, Room 312<br>Korea Research Institute of Chemical Technology (KRICT)<br>141 Gajeong-ro, Yuseong-gu, Daejeon 34114, Korea</div>
-<div><strong>Contact</strong>Sungwoong Park, Ph.D.<br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
+<div><strong>Contact</strong><span class="nw">Sungwoong Park, Ph.D.</span><br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
 </div></footer>
+<script src="assets/laser.js" defer></script>
 </body>
 </html>
