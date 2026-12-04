@@ -351,16 +351,16 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 .m .a{{font-size:14px;color:var(--mute)}}
 .m a{{font-size:14px;overflow-wrap:anywhere}}
 </style>
-<section class="ph"><div class="wrap"><h1>Team</h1><p>A focused team with a strong core — researchers at KRICT and students co-advised with Seoul National University, Korea University and UNIST.</p></div></section>
+<section class="ph"><div class="wrap"><h1>Team</h1><p>Reach wide, build a strong core. Our researchers at KRICT and students co-advised with Seoul National University, Korea University and UNIST work across materials, processes and devices, together with partners in universities, institutes and industry.</p></div></section>
 <section class="band"><div class="wrap">
 <div class="pi">
 <img class="pip" src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park">
 <div>
 <p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Principal Investigator</p>
-<h2 style="font-size:clamp(32px,4vw,44px)">Sungwoong Park, Ph.D.</h2>
+<h2 style="font-size:clamp(24px,2.4vw,32px);overflow-wrap:anywhere">Sungwoong Park, Ph.D.</h2>
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <blockquote>“The wider you reach, the stronger your core must be.”</blockquote>
-<p style="margin-top:18px;max-width:62ch">Sungwoong Park works on how heat and matter diffuse through thin films and composites — and how to steer that diffusion with lasers, plasma and low-temperature deposition. He trained in polymer engineering at Chonnam National University and in physical chemistry at Seoul National University with Prof. Byung Hee Hong, then took laser and thermal processing into mass production as a DRAM process engineer at Samsung Electronics. After postdoctoral research on remote epitaxy and van der Waals stacking at Sungkyunkwan University and semiconductor-materials research at POSCO-RIST, he joined KRICT in 2024 and founded MMPL to build a process platform for low-dimensional composite materials.</p>
+<p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
 <div class="ri"><h3>Research interests</h3><ol>{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ol></div>
 </div>

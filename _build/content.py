@@ -31,7 +31,6 @@ AWARDS = [
 ]
 TALKS = [
  ('2026', 'Invited', 'Diffusion-governed platform technologies for multidimensional composite systems', 'Kyonggi Univ. · KIST Jeonbuk · Ajou Univ. · Hanyang Univ. (ERICA)'),
- ('2026', 'Oral', 'Laser-induced hemispherical MoS₂ for non-contact self-powering sensor arrays', 'MRS Spring Meeting, Hawaii, USA'),
  ('2026', 'Invited', 'Deposition of low-dimensional thin-film materials and post-thermal processing for next-generation displays', 'Chung-Ang University, Seoul'),
  ('2025', 'Invited', 'Scalable laser processing for the structural and thermal engineering of low-dimensional materials', 'ETRI, Daejeon'),
  ('2024', 'Invited', 'Wafer-scale synthesis of next-generation thin-film materials for semiconductor devices', 'Chung-Ang University, Ansan'),
