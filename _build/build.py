@@ -85,37 +85,8 @@ def verb_icon(k):
     }[k]
     return f'<svg viewBox="0 0 64 54" aria-hidden="true">{d}</svg>'
 
-HERO_SVG = '''<svg viewBox="0 0 640 460" role="img" aria-label="Illustration: a laser beam and a plasma glow acting on one spot of a multilayer film on a wafer">
-<defs>
-<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f2541b" stop-opacity=".9"/><stop offset=".35" stop-color="#f2541b" stop-opacity=".35"/><stop offset="1" stop-color="#f2541b" stop-opacity="0"/></radialGradient>
-<radialGradient id="pl" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="var(--v)" stop-opacity=".35"/><stop offset="1" stop-color="var(--v)" stop-opacity="0"/></radialGradient>
-<pattern id="hex" width="24" height="13.86" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0 -0.9 0.5 0 0)"><path d="M0 6.93 L4 0 L12 0 L16 6.93 L12 13.86 L4 13.86 Z" fill="none" stroke="var(--line)" stroke-width="1.2"/></pattern>
-</defs>
-<g>
-<path d="M40 380 L400 380 L600 300 L240 300 Z" fill="var(--film)" opacity=".12"/>
-<path d="M40 380 L400 380 L400 404 L40 404 Z" fill="var(--film)" opacity=".55"/>
-<path d="M400 380 L600 300 L600 324 L400 404 Z" fill="var(--film)" opacity=".35"/>
-<path d="M60 350 L400 350 L590 274 L250 274 Z" fill="var(--panel)"/>
-<path d="M60 350 L400 350 L400 362 L60 362 Z" fill="var(--film)" opacity=".75"/>
-<path d="M400 350 L590 274 L590 286 L400 362 Z" fill="var(--film)" opacity=".5"/>
-<path d="M60 350 L400 350 L590 274 L250 274 Z" fill="url(#hex)"/>
-<path d="M60 336 L400 336 L590 260 L250 260 Z" fill="var(--v)" opacity=".10"/>
-<path d="M60 336 L400 336 L400 342 L60 342 Z" fill="var(--v)" opacity=".55"/>
-<path d="M400 336 L590 260 L590 266 L400 342 Z" fill="var(--v)" opacity=".4"/>
-<path d="M70 336 L180 336 L212 312 L102 312 Z" fill="var(--film)" opacity=".12"/>
-</g>
-<path d="M190 20 L330 20 L292 304 L284 304 Z" fill="var(--v)" opacity=".85"/>
-<path d="M226 20 L294 20 L289.5 304 L286.5 304 Z" fill="#fff" opacity=".22"/>
-<ellipse cx="470" cy="250" rx="150" ry="120" fill="url(#pl)"/>
-<g fill="none" stroke="var(--v)" stroke-linecap="round" stroke-width="5">
-<path d="M330 296 C340 236 400 186 500 170" opacity=".35"/>
-<path d="M360 296 C372 248 420 212 520 202" opacity=".6"/>
-<path d="M392 296 C404 264 444 240 540 234"/>
-</g>
-<ellipse cx="288" cy="304" rx="70" ry="30" fill="url(#glow)"/>
-<ellipse cx="288" cy="304" rx="12" ry="6" fill="#f2541b"/>
-<g fill="var(--film)" opacity=".55"><circle cx="120" cy="230" r="4"/><circle cx="150" cy="200" r="3"/><circle cx="96" cy="190" r="3.5"/><circle cx="132" cy="160" r="2.5"/><circle cx="160" cy="250" r="2.5"/></g>
-</svg>'''
+from hero_art import build as _hero
+HERO_SVG = _hero()
 
 def bold_group(a):
     a = html.escape(a, quote=False)
@@ -153,7 +124,7 @@ home = f'''<style>
 .hero .wrap{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}}
 .hero p.lead{{font-size:18px;color:var(--mute);margin-top:18px;max-width:52ch}}
 .hero .cta{{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}}
-.hero .pic svg{{width:100%;height:auto;display:block}}
+.hero .pic svg{{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 24px 60px -24px rgba(20,16,60,.55)}}
 .kick{{font-weight:600;color:var(--v);margin-bottom:14px;font-size:15px}}
 @media(max-width:820px){{.hero .wrap{{grid-template-columns:1fr}}}}
 .verbs{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}}
