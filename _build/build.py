@@ -168,6 +168,10 @@ home = f'''<style>
 .newsl time{{color:var(--mute);font-size:14px;white-space:nowrap}}
 .wide{{margin:32px 0 0}}.wide img{{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}}.wide figcaption,.fig-img figcaption{{font-size:14px;color:var(--mute);margin-top:10px}}
 .feat .cv{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:14px;display:block;background:var(--panel)}}
+.mine{{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}}
+.mine li{{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}}
+.mine .t{{font-weight:600}}.mine .v{{font-size:14.5px;color:var(--mute)}}.mine .r{{font-size:12.5px;font-weight:600;color:var(--v);white-space:nowrap}}
+@media(max-width:760px){{.mine li{{grid-template-columns:1fr}}}}
 .pib{{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}}
 .pib img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}}
 .pib h2{{font-size:clamp(30px,3.6vw,42px)}}.pin{{margin:16px 0 0;padding-left:18px;color:var(--mute)}}.pin li{{margin:4px 0}}
@@ -209,6 +213,7 @@ home = f'''<style>
 <article><span class="tag">First author</span><h3 style="margin-top:12px">Photothermally crumpled MoS₂ as an omnidirectionally stretchable platform</h3><p class="j"><i>Small Methods</i> 6, 2200116 (2022)</p><p>Laser heating crumples a MoS₂ film into a platform that stretches in every direction.</p></article>
 <article><span class="tag">First author</span><h3 style="margin-top:12px">Layer-selective synthesis of MoS₂ and WS₂ in ambient air</h3><p class="j"><i>ACS Nano</i> 14, 8485 (2020)</p><p>Laser synthesis of TMD layers where they are needed, for customized electronics.</p></article>
 </div>
+<ul class="mine">{''.join(f'<li><span class="t">{html.escape(p[0])}</span><span class="v"><i>{html.escape(p[1])}</i> · {html.escape(p[2])}</span><span class="r">{" · ".join(role(p[3]))}</span></li>' for p in Y2026+Y2025+BEFORE if role(p[3]) and not p[0].startswith(("Laser-induced photothermal","Photothermally crumpled","Layer-selective synthesis")))}</ul>
 </div></section>
 
 <section class="band panel"><div class="wrap">
@@ -221,7 +226,7 @@ home = f'''<style>
 </div></section>
 
 <section class="band joinband"><div class="wrap">
-<div><h2>We are a small lab with a strong core.</h2><p>Students and researchers in chemistry, materials science and chemical engineering are welcome to talk with us about M.S., Ph.D., internship and postdoctoral positions.</p></div>
+<div><h2>Reach wide. Build a strong core.</h2><p>Students and researchers in chemistry, materials science and chemical engineering are welcome to talk with us about M.S., Ph.D., internship and postdoctoral positions.</p></div>
 <a class="btn" href="join.html">How to apply</a>
 </div></section>'''
 
@@ -346,7 +351,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 .m .a{{font-size:14px;color:var(--mute)}}
 .m a{{font-size:14px;overflow-wrap:anywhere}}
 </style>
-<section class="ph"><div class="wrap"><h1>Team</h1><p>A small lab with a strong core — researchers at KRICT and students co-advised with Seoul National University, Korea University and UNIST.</p></div></section>
+<section class="ph"><div class="wrap"><h1>Team</h1><p>A focused team with a strong core — researchers at KRICT and students co-advised with Seoul National University, Korea University and UNIST.</p></div></section>
 <section class="band"><div class="wrap">
 <div class="pi">
 <img class="pip" src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park">
