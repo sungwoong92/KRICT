@@ -67,7 +67,7 @@ def entry(w):
     au = ', '.join(names[:-1]) + (', and ' if len(names) > 2 else ' and ' if len(names) == 2 else '') + names[-1] if names else ''
     title = re.sub(r'<[^>]+>', '', w.get('title') or w.get('display_name') or '')
     return {'title': title, 'venue': src.get('display_name') or '', 'details': det, 'authors': au,
-            'year': w['publication_year'], 'doi': (w.get('doi') or '').replace('https://doi.org/', '')}
+            'year': w['publication_year'], 'doi': re.sub(r'\.s\d+$', '', (w.get('doi') or '').replace('https://doi.org/', ''))}
 
 def main():
     exclude = {l.strip().lower() for l in (HERE / 'pubs_exclude.txt').read_text().splitlines() if l.strip() and not l.startswith('#')} if (HERE / 'pubs_exclude.txt').exists() else set()
@@ -96,6 +96,7 @@ def main():
         auto.append(e); known.append(e['title'])
         print('NEW', e['year'], e['venue'], e['title'][:70])
     auto.sort(key=lambda e: (-e['year'], e['title']))
+    links = {k: re.sub(r'\.s\d+$', '', v) for k, v in links.items()}  # supporting-information DOIs → article
     (HERE / 'pubs_links.json').write_text(json.dumps(links, ensure_ascii=False, indent=1, sort_keys=True))
     (HERE / 'pubs_auto.json').write_text(json.dumps(auto, ensure_ascii=False, indent=1))
 

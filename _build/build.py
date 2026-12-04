@@ -3,7 +3,7 @@ from pubs import INPREP, REVIEW, Y2026, Y2025, BEFORE, GROUP, METRICS
 from content import *
 import json as _json
 _H = pathlib.Path(__file__).resolve().parent
-LINKS = _json.loads((_H/'pubs_links.json').read_text()) if (_H/'pubs_links.json').exists() else {}
+LINKS = {k: re.sub(r'\.s\d+$','',v) for k,v in (_json.loads((_H/'pubs_links.json').read_text()) if (_H/'pubs_links.json').exists() else {}).items()}
 AUTO = _json.loads((_H/'pubs_auto.json').read_text()) if (_H/'pubs_auto.json').exists() else []
 def _norm(t):
     t = re.sub(r'<[^>]+>', '', t or '')
