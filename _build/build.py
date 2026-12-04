@@ -548,43 +548,14 @@ join = f'''<style>
 # ---------- DATA (members only) ----------
 SIM_URL = 'https://claude.ai/artifact/NydsUSCGh9HL2pYsK8RH1R'
 SIM_LOCAL = 'sim/index.html'
-data = f'''<style>
-.lk{{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px);background:var(--panel)}}
-@media(max-width:820px){{.lk{{grid-template-columns:1fr}}}}
-.lk h2{{margin:10px 0 12px}}
-.lk ul{{margin:16px 0 0;padding-left:18px;color:var(--mute)}}.lk li{{margin:4px 0}}
-.lock{{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--o)}}
-.lock svg{{width:16px;height:16px}}
-.pv{{aspect-ratio:16/10;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}}
-.pv svg.curve{{width:86%;height:auto}}
-.pv .veil{{position:absolute;inset:0;backdrop-filter:blur(6px);background:color-mix(in srgb,var(--bg) 40%,transparent);display:grid;place-items:center;font-weight:600;color:var(--mute)}}
-</style>
-<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal tools and datasets for MMPL members. The simulator opens with the lab password; the dataset guide below is open to everyone.</p></div></section>
+data = f'''<section class="ph"><div class="wrap"><h1>Data</h1><p>Internal only.</p></div></section>
 <section class="band"><div class="wrap">
-<article class="lk">
-<div>
+<article class="lk"><div>
 <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Members only</span>
-<h2>Laser Process Simulator</h2>
-<p>Choose a process and a film stack, and the simulator returns the fluence window that reaches the target temperature, with pulse energy, average power and scan speed. It uses a thin-film and interface thermal model — absorption depth, thermal diffusion length, substrate effusivity, Kapitza resistance, heat accumulation and time–temperature equivalence — and can be calibrated with measured thresholds.</p>
-<ul><li>Process recipes for erasing, writing, sculpting, welding and seeding</li><li>Live temperature–fluence curve with the process window</li><li>Learns from the lab’s uploaded runs: measured thresholds set the calibration factor η and the incubation exponent S for each stack</li></ul>
-<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_LOCAL}">Open simulator (password)</a><a class="btn ghost" href="dataset.html">Dataset guide</a></p>
-<p class="mute" style="margin-top:12px;font-size:14px">Runs in the browser, no account needed. 비밀번호는 박성웅 박사에게 받으세요. 공유 업로드·자동 학습이 되는 <a href="{SIM_URL}" rel="noopener">Claude 버전</a>도 그대로 쓸 수 있습니다.</p>
-</div>
-<div class="pv" aria-hidden="true">
-<svg class="curve" viewBox="0 0 400 240"><rect x="150" y="20" width="110" height="190" fill="var(--o)" opacity=".14"/><path d="M20 210 C120 205 170 150 220 95 S320 30 380 22" fill="none" stroke="var(--v)" stroke-width="4"/><line x1="20" y1="210" x2="380" y2="210" stroke="var(--line)" stroke-width="2"/><line x1="20" y1="20" x2="20" y2="210" stroke="var(--line)" stroke-width="2"/></svg>
-<div class="veil">Password required</div>
-</div>
-</article>
-<article class="lk" style="margin-top:22px">
-<div>
-<span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Members only</span>
-<h2>Process dataset — load your runs</h2>
-<p>Every laser run the lab does becomes one row of the dataset. Fill the CSV template (one row per run) and load it in the simulator’s “데이터·학습” tab: measured thresholds set the calibration factor η and the incubation exponent S, outcome values are fitted against fluence, and the runs appear on the process map.</p>
-<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{SIM_LOCAL}#data">Load data in the simulator</a><a class="btn ghost" href="assets/data/mmpl_process_dataset_template.csv">CSV template</a><a class="btn ghost" href="dataset.html">What to record</a></p>
-<p class="mute" style="margin-top:12px;font-size:14px">불러온 데이터는 각자의 브라우저에만 저장됩니다. 연구실 전체가 같은 데이터로 학습하려면 CSV를 한 파일로 모아 공유하세요.</p>
-</div>
-<div class="pv" aria-hidden="true"><svg class="curve" viewBox="0 0 400 240"><rect x="40" y="30" width="320" height="180" rx="16" fill="none" stroke="var(--v)" stroke-width="3" stroke-dasharray="10 8"/><path d="M200 150 V80 M170 108 L200 78 L230 108" fill="none" stroke="var(--v)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="160" width="100" height="10" rx="5" fill="var(--o)" opacity=".7"/></svg></div>
-</article>
+<h2>Laser process simulator and process dataset</h2>
+<p>The lab’s process simulator and experiment dataset run only inside KRICT, on the lab’s internal network. They are not available from this website.</p>
+<p class="mute" style="margin-top:12px;font-size:14px">연구실 구성원은 연구소 내부망(NAS)에서 사용합니다. 사용 방법은 박성웅 박사에게 문의하세요.</p>
+</div></article>
 </div></section>'''
 
 # ---------- DATASET GUIDE (public) ----------
@@ -631,6 +602,6 @@ dataset = f'''<style>
 </div></section>'''
 
 DESC = f'{NAME} ({FULL}) at KRICT: {TAG}.'
-for (f,t),b in zip(PAGES+[('dataset.html','Process dataset')],[home,research,team,pubs,news,data,join,dataset]):
+for (f,t),b in zip(PAGES,[home,research,team,pubs,news,data,join]):
     (OUT/f).write_text(page(f, t if f!='index.html' else FULL, b, DESC))
 print('ok')
