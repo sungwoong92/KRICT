@@ -355,6 +355,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
+<p style="margin-top:8px"><a href="https://scholar.google.com/citations?user=kG1duhsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a> · <a href="https://orcid.org/0000-0002-5958-4050" target="_blank" rel="noopener">ORCID ↗</a></p>
 <div class="cvs"><div><h3>Experience</h3><ul>
 <li><span>2024–</span>Senior Researcher, KRICT</li>
 <li><span>2023–24</span>Senior Researcher, POSCO-RIST</li>
@@ -438,6 +439,7 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
 <p>Group members in bold · † equal contribution · * corresponding author. IF and JCR category rank are those of the journal in the year of publication (Clarivate Journal Citation Reports).</p>
+<p style="margin-top:12px"><a class="btn ghost" href="https://scholar.google.com/citations?user=kG1duhsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a> <a class="btn ghost" href="https://orcid.org/0000-0002-5958-4050" target="_blank" rel="noopener">ORCID ↗</a></p>
 
 
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
