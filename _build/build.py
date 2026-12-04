@@ -437,9 +437,8 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
 <p>Group members in bold · † equal contribution · * corresponding author. IF and JCR category rank are those of the journal in the year of publication (Clarivate Journal Citation Reports); sorted by JCR rank, then by IF.</p>
-<div class="stats"><div><b>{len(PUBLISHED)}</b><span>published papers</span></div><div><b>{NQ1}</b><span>in JCR Q1</span></div><div><b>{NT10}</b><span>in JCR top 10%</span></div><div><b>{NFC}</b><span>as first or corresponding author</span></div><div><b>{TOPIF:g}</b><span>highest IF</span></div><div><b>{AVGIF:.1f}</b><span>mean IF</span></div></div>
 
-<nav class="jump" aria-label="Jump to rank">{''.join(f'<a href="#{i}">{t}</a>' for i,t,n,L in TIERS if L)}</nav>
+
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
 </div></section>
 <section style="padding-bottom:64px"><div class="wrap">
