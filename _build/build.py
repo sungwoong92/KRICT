@@ -39,12 +39,12 @@ def mark(cls=''):
 <circle cx="29.6" cy="42" r="4.4" fill="var(--o)"/></svg>'''
 
 LANG = {'news.html': 'ko', 'join.html': 'ko'}
-PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('data.html','Data'),('join.html','Join us')]
+PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('join.html','Join us')]
 
 FAVICON = ('data:image/svg+xml,' + re.sub(r'\s+',' ',mark().replace('var(--v)','%234b22e8').replace('var(--film)','%23121418').replace('var(--o)','%23f2541b').replace('class=""','xmlns="http://www.w3.org/2000/svg"')).replace('"',"'"))
 
 def page(fname, title, body, desc):
-    cur = 'data.html' if fname=='dataset.html' else fname
+    cur = fname
     nav = ''.join(f'<a href="{f}"{" aria-current=\"page\"" if f==cur else ""}>{t}</a>' for f,t in PAGES)
     return f'''<!DOCTYPE html>
 <html lang="{LANG.get(fname, "en")}">
@@ -602,6 +602,6 @@ dataset = f'''<style>
 </div></section>'''
 
 DESC = f'{NAME} ({FULL}) at KRICT: {TAG}.'
-for (f,t),b in zip(PAGES,[home,research,team,pubs,news,data,join]):
+for (f,t),b in zip(PAGES,[home,research,team,pubs,news,join]):
     (OUT/f).write_text(page(f, t if f!='index.html' else FULL, b, DESC))
 print('ok')
