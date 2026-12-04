@@ -312,7 +312,10 @@ team = f'''<style>
 .cv h3{{font-size:15px;color:var(--mute);margin:0 0 8px;font-family:Inter,sans-serif;font-weight:600}}
 .cv ul{{list-style:none;padding:0;margin:0 0 20px}}
 .cv li{{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}}
-@media(max-width:860px){{.pi{{grid-template-columns:120px minmax(0,1fr)}}.pi .cv{{grid-column:1/-1}}}}
+@media(max-width:860px){{.pi{{display:block}}.pi::after{{content:"";display:block;clear:both}}
+.pip{{float:left;width:112px;max-width:none;margin:2px 18px 10px 0;border-radius:14px}}
+.pi .kick{{margin-bottom:4px!important;font-size:14px}}.pi h2{{font-size:24px!important;line-height:1.15}}.pi .mute{{font-size:15px!important}}
+.pi>div>p:not(.kick):not(.mute),.cvs,.ri{{clear:both}}}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:28px}}
 .m{{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}}
 .m img.av{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:14px;display:block}}
