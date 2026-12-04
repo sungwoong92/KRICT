@@ -1,5 +1,6 @@
 import html, re, pathlib
 from pubs import INPREP, REVIEW, Y2026, Y2025, BEFORE, GROUP, METRICS
+from content import *
 
 OUT = pathlib.Path('/home/claude/site')
 NAME = 'MMPL'
@@ -121,9 +122,16 @@ def bold_group(a):
         a = re.sub(r'(?<![\w-])' + re.escape(n) + r'(?=[†*,\s]|$)', f'<b>{n}</b>', a)
     return a
 
+def role(au):
+    r = []
+    if au.startswith('Sungwoong Park') : r.append('First author')
+    elif 'Sungwoong Park†' in au: r.append('Co-first author')
+    if 'Sungwoong Park*' in au: r.append('Corresponding author')
+    return r
+
 def pub_li(p):
     t, venue, det, au, tags = p
-    tg = ''.join(f' <span class="tag hot">{x}</span>' for x in tags)
+    tg = ''.join(f' <span class="tag hot">{x}</span>' for x in tags) + ''.join(f' <span class="tag role">{x}</span>' for x in role(au))
     det = f' · {html.escape(det)}' if det else ''
     m = next((v for k,v in METRICS.items() if t.startswith(k)), None)
     mt = ''
@@ -160,6 +168,10 @@ home = f'''<style>
 .newsl time{{color:var(--mute);font-size:14px;white-space:nowrap}}
 .wide{{margin:32px 0 0}}.wide img{{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}}.wide figcaption,.fig-img figcaption{{font-size:14px;color:var(--mute);margin-top:10px}}
 .feat .cv{{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:14px;display:block;background:var(--panel)}}
+.pib{{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}}
+.pib img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}}
+.pib h2{{font-size:clamp(30px,3.6vw,42px)}}.pin{{margin:16px 0 0;padding-left:18px;color:var(--mute)}}.pin li{{margin:4px 0}}
+@media(max-width:820px){{.pib{{grid-template-columns:1fr}}.pib img{{max-width:380px}}}}
 .joinband{{background:var(--ink);color:var(--bg)}}
 .joinband .wrap{{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}}
 .joinband p{{color:color-mix(in srgb,var(--bg) 75%,transparent);margin-top:10px;max-width:56ch}}
@@ -175,6 +187,15 @@ home = f'''<style>
 <div class="pic">{HERO_SVG}</div>
 </div></section>
 
+<section class="band"><div class="wrap pib">
+<img src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park, principal investigator">
+<div><p class="kick">Principal Investigator</p><h2>Sungwoong Park, Ph.D.</h2>
+<p class="mute" style="margin-top:6px">Senior Researcher, KRICT Thin Film Materials Research Center</p>
+<p style="margin-top:16px">A physical chemist trained at Seoul National University who took laser and thermal processing into DRAM mass production at Samsung Electronics, then worked on remote epitaxy with Washington University in St. Louis and on semiconductor materials at POSCO-RIST before founding MMPL at KRICT in 2024.</p>
+<ul class="pin">{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ul>
+<p style="margin-top:18px"><a class="btn ghost" href="team.html">Full profile and CV</a></p></div>
+</div></section>
+
 <section class="band panel"><div class="wrap">
 <div class="sec-h"><h2>Five operations, one platform</h2><a href="research.html">How we combine them →</a></div>
 <div class="verbs">{''.join(f'<a href="research.html#{k}">{verb_icon(k)}<b>{n}</b><span>{SHORT[k]}</span></a>' for k,n,d,_ in VERBS)}</div>
@@ -182,11 +203,11 @@ home = f'''<style>
 </div></section>
 
 <section class="band"><div class="wrap">
-<div class="sec-h"><h2>Selected work</h2><a href="publications.html">All publications →</a></div>
+<div class="sec-h"><h2>Selected work as first or corresponding author</h2><a href="publications.html">All publications →</a></div>
 <div class="feat">
-<article><span class="tag hot">Inside cover</span><h3 style="margin-top:12px">Laser-induced photothermal conversion to hemispherical MoS₂</h3><p class="j"><i>Advanced Science</i> 12, e13887 (2025) · the lab’s first paper</p><p>Domes of MoS₂ written by light make a non-contact, self-powered image sensor.</p></article>
-<article><span class="tag hot">Front cover</span><h3 style="margin-top:12px">Grain-boundary density in Mo₂C, set by laser processing</h3><p class="j"><i>Advanced Functional Materials</i> 35, 2422918 (2025)</p><p>Tuning grain boundaries with the laser modulates hydrogen-evolution kinetics.</p></article>
-<article><span class="tag">Foundation</span><h3 style="margin-top:12px">Layer-selective synthesis of MoS₂ and WS₂ in ambient air</h3><p class="j"><i>ACS Nano</i> 14, 8485 (2020)</p><p>Laser synthesis of TMD layers where they are needed, for customized electronics.</p></article>
+<article><span class="tag hot">Inside cover</span> <span class="tag">Corresponding author</span><h3 style="margin-top:12px">Laser-induced photothermal conversion to hemispherical MoS₂</h3><p class="j"><i>Advanced Science</i> 12, e13887 (2025) · the lab’s first paper</p><p>Domes of MoS₂ written by light make a non-contact, self-powered image sensor.</p></article>
+<article><span class="tag">First author</span><h3 style="margin-top:12px">Photothermally crumpled MoS₂ as an omnidirectionally stretchable platform</h3><p class="j"><i>Small Methods</i> 6, 2200116 (2022)</p><p>Laser heating crumples a MoS₂ film into a platform that stretches in every direction.</p></article>
+<article><span class="tag">First author</span><h3 style="margin-top:12px">Layer-selective synthesis of MoS₂ and WS₂ in ambient air</h3><p class="j"><i>ACS Nano</i> 14, 8485 (2020)</p><p>Laser synthesis of TMD layers where they are needed, for customized electronics.</p></article>
 </div>
 </div></section>
 
@@ -205,56 +226,86 @@ home = f'''<style>
 </div></section>'''
 
 # ---------- RESEARCH ----------
-OPFIG={'sculpt':fig('research/nano-structure.png','AFM and SEM images of hemispherical MoS2 domes on SiO2')}
+OPFIG={}
 research = f'''<style>
-.tools{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}}
-.tools div{{padding:22px;border-radius:14px;background:var(--panel)}}
-.tools h3{{margin-bottom:8px}}
-.tools p{{font-size:15px;color:var(--mute)}}
-@media(max-width:820px){{.tools{{grid-template-columns:1fr}}}}
-.op{{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.9fr);gap:28px;padding:32px 0;border-top:1px solid var(--line);align-items:start}}
+.hub{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:36px 0;border-top:1px solid var(--line)}}
+.hub:nth-child(even) .hf{{order:-1}}
+.hub .n{{font-weight:600;color:var(--v);font-size:15px;margin-bottom:8px}}
+.hub h3{{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}}
+.hub .sub{{color:var(--mute);font-size:17px;margin-bottom:14px}}
+.hub ul{{margin:16px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}}.hub li{{margin-bottom:4px}}
+.hub .hf img{{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#000;border:1px solid var(--line)}}
+@media(max-width:820px){{.hub{{grid-template-columns:1fr}}.hub:nth-child(even) .hf{{order:0}}}}
+.ints{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}}
+.ints div{{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:500}}
+.ints b{{display:block;font:700 28px/1 "Space Grotesk",sans-serif;color:var(--v);margin-bottom:10px}}
+@media(max-width:820px){{.ints{{grid-template-columns:1fr}}}}
+.op{{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.9fr);gap:28px;padding:28px 0;border-top:1px solid var(--line);align-items:start}}
 .op svg{{width:96px;height:81px}}
-.op h3{{font-size:26px;margin-bottom:10px}}
-.op ul{{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}}
-.op li{{margin-bottom:6px}}
+.op h3{{font-size:24px;margin-bottom:10px}}
+.op ul{{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}}.op li{{margin-bottom:6px}}
 .op .k{{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}}
 @media(max-width:820px){{.op{{grid-template-columns:1fr;gap:14px}}}}
-.wide{{margin:32px 0 0}}.wide img{{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}}figcaption{{font-size:14px;color:var(--mute);margin-top:10px}}
-.themes figure{{margin:0 0 16px}}.themes img{{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#000}}
+.tools{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}}
+.tools div{{padding:22px;border-radius:14px;background:var(--panel)}}
+.tools h3{{margin-bottom:8px}}.tools p{{font-size:15px;color:var(--mute)}}
+@media(max-width:820px){{.tools{{grid-template-columns:1fr}}}}
+.fac{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}}
+.fac div{{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}}
+.fac h3{{font-size:18px;margin-bottom:10px}}.fac ul{{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}}.fac li{{margin-bottom:6px}}
+@media(max-width:980px){{.fac{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:560px){{.fac{{grid-template-columns:1fr}}}}
+.pj{{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}}
+.pj th{{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--ink)}}
+.pj td{{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}}
+.pj td:first-child{{font-weight:700;white-space:nowrap}}.pj td:last-child{{white-space:nowrap;color:var(--mute)}}
+.pj .pg{{display:block;font-size:13px;color:var(--mute);margin-top:2px}}
+.wide{{margin:28px 0 0}}.wide img{{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}}figcaption{{font-size:14px;color:var(--mute);margin-top:10px}}
 .op figure{{margin:14px 0 0}}.op figure img{{width:100%;max-width:420px;border-radius:10px;display:block}}
-.themes{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}}
-.themes h3{{margin-bottom:10px}}
-.themes p{{font-size:15px}}
-@media(max-width:820px){{.themes{{grid-template-columns:1fr}}}}
 </style>
 <section class="ph"><div class="wrap">
 <h1>Research</h1>
-<p>Most of the materials we make cannot be reached by slow heating in a furnace. We deliver energy in short, local bursts — with lasers and plasma — so that a film can change phase, shape or composition in one place while the rest stays cool. Low-temperature deposition (ALD, CVD and solution coating) builds the layers we act on, and the combination is the point: one process alone rarely reaches the target.</p>
+<p>{TAGLINE}. {PLATFORM} Most of the materials we make cannot be reached by slow heating in a furnace, so we deliver energy in short, local bursts — with lasers and plasma — and build the layers they act on at low temperature with ALD, CVD and coating.</p>
+<div class="ints">{''.join(f'<div><b>0{i+1}</b>{x}</div>' for i,x in enumerate(INTERESTS))}</div>
+{fig('research/process-mix-match.png','Process Mix and Match: erasing, writing/converting, structuring and seeding joined in one processing platform','Process Mix &amp; Match — replacing discrete processing steps with one unified processing platform.','wide')}
+</div></section>
+
+<section class="band" id="hubs"><div class="wrap">
+<h2>Three research hubs</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">The applications branch out, but each hub stands on one material foundation — and the same processes move between them.</p>
+<div>{''.join(f'<article class="hub" id="{k}"><div><p class="n">Hub {i+1}</p><h3>{t}</h3><p class="sub">{st}</p><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in ex)}</ul></div><figure class="hf" style="margin:0"><img src="assets/img/{im}" alt="{alt}" loading="lazy"></figure></article>' for i,(k,t,st,d,ex,im,alt) in enumerate(HUBS))}</div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+<h2>Five operations</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">The verbs we use to plan a process. Each hub picks the ones it needs.</p>
+{''.join(f'<div class="op" id="{k}">{verb_icon(k)}<div><h3>{n}</h3><p>{d}</p></div><div><p class="k">Representative work</p><ul>{"".join(f"<li>{x}</li>" for x in ex)}</ul>{OPFIG.get(k,"")}</div></div>' for k,n,d,ex in VERBS)}
 </div></section>
 
 <section class="band"><div class="wrap">
 <h2>Our toolbox</h2>
 <div class="tools">
 <div><h3>Laser</h3><p>Photothermal and pyrolytic reactions, tuned by wavelength (depth and resolution), pulse duration (reaction time), repetition rate (heat accumulation) and beam shape (Gaussian or flat-top).</p></div>
-<div><h3>Plasma</h3><p>Reactive species that activate surfaces and drive reactions at low substrate temperature — for treatment, conversion and densification of films.</p></div>
-<div><h3>Low-temperature deposition</h3><p>ALD, CVD, sputtering and solution coating (dip, bar, spin) to build amorphous films, precursors and polymer or sheet layers for the energy step.</p></div>
+<div><h3>Plasma</h3><p>Reactive species that treat, etch and densify films at low substrate temperature — for interface and density control.</p></div>
+<div><h3>Low-temperature deposition</h3><p>ALD, CVD, sputtering and solution coating (dip, bar, spin, slot-die) to build the films, precursors and composite layers for the energy step.</p></div>
 </div>
-{fig('research/laser-schematic.png','Laser irradiation of a thin film: beam parameters, environment, precursor films and material properties','What we tune: the beam (shape, wavelength, pulse, frequency), the environment, the film and its optical properties.','wide')}
+{fig('research/laser-schematic.png','Laser irradiation of a thin film: beam parameters, environment, precursor films and material properties','What we tune: the beam, the environment, the film and its optical properties.','wide')}
 </div></section>
 
-<section class="band panel"><div class="wrap">
-<h2>Five operations</h2>
-{''.join(f'<div class="op" id="{k}">{verb_icon(k)}<div><h3>{n}</h3><p>{d}</p></div><div><p class="k">Representative work</p><ul>{"".join(f"<li>{x}</li>" for x in ex)}</ul>{OPFIG.get(k,"")}</div></div>' for k,n,d,ex in VERBS)}
+<section class="band panel" id="facilities"><div class="wrap">
+<h2>Facilities</h2>
+<p class="mute" style="margin-top:10px;max-width:70ch">Shared infrastructure of the KRICT Thin Film Materials Research Center and its Coating-based Solution Center for scale-up.</p>
+<div class="fac">{''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in L)}</ul></div>' for h,L in FACILITIES)}</div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2>Where it goes</h2>
-<div class="themes">
-<div>{fig('research/noneq-1.png','Simulated energy distribution in a Au/SnSe/PI stack under irradiation')}<h3>2D materials and thin films</h3><p>Laser-enabled synthesis of 2D materials, dielectric layers and emerging semiconductors from solution and dry processes, with wafer-scale, highly uniform films and controlled structure and electronic properties.</p></div>
-<div>{fig('research/composites-1.png','Illustration of aligned filler networks carrying heat away from a packaged chip')}<h3>Packaging for extreme environments</h3><p>Multi-dimensional composites with anisotropic structure that control heat flow and mechanical compliance, to ease thermo-mechanical mismatch under severe thermal cycling.</p></div>
-<div>{fig('research/devices-1.png','Pixel devices of different pitch and their signals under stimuli')}<h3>Devices and sensors</h3><p>Transistors, diodes and sensor arrays that carry low-dimensional films into working, scalable device architectures — linking material properties to device performance.</p></div>
-</div>
+<section class="band" id="projects"><div class="wrap">
+<h2>Ongoing projects</h2>
+<p class="mute" style="margin-top:10px">{len(PROJECTS)} projects as of December 2026.</p>
+<div class="scroll"><table class="pj stack"><thead><tr><th>Sponsor</th><th>Project</th><th>Period</th></tr></thead><tbody>
+{''.join(f'<tr><td>{s}</td><td>{t}<span class="pg">{g}</span></td><td>{p}</td></tr>' for s,g,t,p in PROJECTS)}
+</tbody></table></div>
+<p class="mute" style="margin-top:14px;font-size:14px">MSIT: Ministry of Science and ICT · MOTIE: Ministry of Trade, Industry and Energy · NRF: National Research Foundation of Korea · KRICT: institutional programs.</p>
 </div></section>'''
+
 
 # ---------- TEAM ----------
 MEMBERS = [
@@ -268,7 +319,15 @@ MEMBERS = [
 PHOTO={'Chan-Jin Kim':'chan-jin-kim.jpg','Seunghoon Lee':'seunghoon-lee.jpg','Seongyeon Oh':'seongyeon-oh.jpg','Chaehyeon Park':'chaehyeon-park.jpg','Seong Won Baek':'seong-won-baek.jpg'}
 def initials(n): return ''.join(w[0] for w in n.replace('-',' ').split()[:2])
 team = f'''<style>
-.pi{{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}}
+.pi{{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}}
+.pip{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:var(--panel)}}
+.ri{{margin-top:24px;padding:20px 22px;background:var(--panel);border-radius:14px}}.ri h3{{font-size:16px;margin-bottom:8px}}.ri ol{{margin:0;padding-left:20px}}.ri li{{margin:4px 0}}
+.cvg{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}}
+.cvg h3{{font-size:20px;margin-bottom:6px}}
+.tlx{{list-style:none;padding:0;margin:0}}.tlx li{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}}
+.tlx time{{color:var(--mute);font-size:14px;white-space:nowrap}}.tlx span{{display:block;color:var(--mute);font-size:14px;margin-top:2px}}.tlx .tag{{display:inline-block;margin:0 0 0 6px;font-size:11.5px}}
+@media(max-width:860px){{.pi,.cvg{{grid-template-columns:1fr}}.pip{{max-width:420px}}}}
+@media(max-width:520px){{.tlx li{{grid-template-columns:1fr;gap:2px}}}}
 .av{{aspect-ratio:1;border-radius:18px;background:var(--panel);display:grid;place-items:center;font:700 40px "Space Grotesk",sans-serif;color:var(--v);border:1px solid var(--line)}}
 .pi h2{{margin-bottom:6px}}
 .pi blockquote{{margin:18px 0 0;font:500 19px/1.4 "Space Grotesk",sans-serif;border:0;padding:0}}
@@ -290,17 +349,22 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <section class="ph"><div class="wrap"><h1>Team</h1><p>A small lab with a strong core — researchers at KRICT and students co-advised with Seoul National University, Korea University and UNIST.</p></div></section>
 <section class="band"><div class="wrap">
 <div class="pi">
-<img class="av" src="assets/img/team/sungwoong-park.png" alt="Portrait of Sungwoong Park">
-<div><h2>Sungwoong Park, Ph.D.</h2><p class="mute">Senior Researcher and Principal Investigator<br>Thin Film Materials Research Center, KRICT</p>
-<p style="margin-top:12px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a></p>
-<blockquote>“The wider you reach, the stronger your core must be.”</blockquote></div>
-<div class="cv"><h3>Experience</h3><ul>
-<li>Senior Researcher, Korea Research Institute of Chemical Technology (KRICT)</li>
-<li>Senior Researcher, POSCO-RIST</li>
-<li>Staff Engineer, Samsung Electronics</li>
-<li>Postdoctoral Researcher, SKKU and Seoul National University</li>
-<li>Research Intern, KIST</li></ul>
-<h3>Education</h3><ul><li>Ph.D., Seoul National University</li></ul></div>
+<img class="pip" src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park">
+<div>
+<p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Principal Investigator</p>
+<h2 style="font-size:clamp(32px,4vw,44px)">Sungwoong Park, Ph.D.</h2>
+<p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
+<blockquote>“The wider you reach, the stronger your core must be.”</blockquote>
+<p style="margin-top:18px;max-width:62ch">Sungwoong Park works on how heat and matter diffuse through thin films and composites — and how to steer that diffusion with lasers, plasma and low-temperature deposition. He trained in polymer engineering at Chonnam National University and in physical chemistry at Seoul National University with Prof. Byung Hee Hong, then took laser and thermal processing into mass production as a DRAM process engineer at Samsung Electronics. After research on remote epitaxy and van der Waals stacking with Washington University in St. Louis and on semiconductor materials at POSCO-RIST, he joined KRICT in 2024 to build a process platform for low-dimensional composite materials.</p>
+<p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
+<div class="ri"><h3>Research interests</h3><ol>{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ol></div>
+</div>
+</div>
+<div class="cvg">
+<div><h3>Career</h3><ul class="tlx">{''.join(f'<li><time>{d}</time><div><b>{r}</b>, {o}<span>{x}</span></div></li>' for d,r,o,x in CAREER)}</ul>
+<h3 style="margin-top:28px">Education</h3><ul class="tlx">{''.join(f'<li><time>{d}</time><div><b>{r}</b>, {o}<span>{x}</span></div></li>' for d,r,o,x in EDUCATION)}</ul></div>
+<div><h3>Awards</h3><ul class="tlx">{''.join(f'<li><time>{y}</time><div><b>{a}</b><span>{x}</span></div></li>' for y,a,x in AWARDS)}</ul>
+<h3 style="margin-top:28px">Selected talks</h3><ul class="tlx">{''.join(f'<li><time>{y}</time><div>{t} <span class="tag">{k}</span><span>{w}</span></div></li>' for y,k,t,w in TALKS)}</ul></div>
 </div>
 </div></section>
 <section class="band panel"><div class="wrap">
@@ -315,6 +379,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 </div></section>'''
 
 # ---------- PUBLICATIONS ----------
+KEY = [p for p in Y2026+Y2025+BEFORE if role(p[3])]
 groups = [('prep','In preparation',INPREP),('review','Under review',REVIEW),('y2026','2026',Y2026),('y2025','2025',Y2025),('before','Before KRICT (2017–2024)',BEFORE)]
 pubs = f'''<style>
 .jump{{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}}
@@ -338,15 +403,19 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 .stats{{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}}
 .stats b{{display:block;font:700 30px/1 "Space Grotesk",sans-serif}}.stats span{{font-size:14px;color:var(--mute)}}
 .pa b{{color:var(--ink);font-weight:600}}
+.tag.role{{background:color-mix(in srgb,var(--v) 12%,var(--bg));color:var(--v);border-color:color-mix(in srgb,var(--v) 30%,var(--bg))}}
+.pg.key{{background:var(--panel);border-radius:18px;padding:4px clamp(16px,3vw,32px) 12px;margin-top:32px}}.pg.key h2{{padding-top:28px}}
+.pg.key ol.pl li:last-child{{border-bottom:0}}
 .empty{{padding:24px 0;color:var(--mute);display:none}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
 <p>Group members in bold · † equal contribution · * corresponding author · IF and JCR rank as of publication</p>
 <div class="stats"><div><b>{len(Y2026+Y2025+BEFORE)}</b><span>papers published or in press</span></div><div><b>{sum(1 for p in Y2026+Y2025+BEFORE if any(p[0].startswith(k) and v[3]=='Q1' for k,v in METRICS.items()))}</b><span>in JCR Q1 journals</span></div><div><b>{sum(1 for p in Y2026+Y2025+BEFORE if any(p[0].startswith(k) and float(v[0])>=10 for k,v in METRICS.items()))}</b><span>with IF ≥ 10</span></div><div><b>{len(INPREP+REVIEW)}</b><span>in preparation or under review</span></div></div>
-<nav class="jump" aria-label="Jump to year">{''.join(f'<a href="#{i}">{t}</a>' for i,t,_ in groups)}</nav>
+<nav class="jump" aria-label="Jump to year"><a href="#key">Key papers</a>{''.join(f'<a href="#{i}">{t}</a>' for i,t,_ in groups)}</nav>
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
 </div></section>
 <section style="padding-bottom:64px"><div class="wrap">
+<div class="pg key" id="key"><h2>Key papers as first or corresponding author <small>{len(KEY)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in KEY)}</ol></div>
 {''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}
 <p class="empty" id="none">No papers match that search.</p>
 </div></section>
@@ -383,6 +452,7 @@ YEARS = [
   ('','연구실 생활','봄 캠핑 — 승훈, 채현, 성연',['camping.jpg','gathering.jpg']),
  ]),
  ('2025', [
+  ('2025.12.23','연구실 생활','연말 Home Coming Day',['homecoming-2025.jpg']),
   ('2025.12','논문','연구실 첫 연구 논문 게재 — C.-J. Kim et al., <i>Adv. Sci.</i> 12, 47, e13887. Inside Front Cover 선정! 찬진 학생 첫 논문 축하합니다.',['inside-cover.png']),
   ('','연구실 생활','오피스 셋업 — N1동 312호',['office.jpg']),
   ('','연구실 생활','홈페이지 런칭',[]),
