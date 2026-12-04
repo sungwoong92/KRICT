@@ -436,15 +436,13 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 .tn{{font-size:14px;color:var(--mute);margin:0 0 4px}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
-<p>Group members in bold · † equal contribution · * corresponding author. IF and JCR category rank are those of the journal in the year of publication (Clarivate Journal Citation Reports); sorted by JCR rank, then by IF.</p>
+<p>Group members in bold · † equal contribution · * corresponding author. IF and JCR category rank are those of the journal in the year of publication (Clarivate Journal Citation Reports).</p>
 
 
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
 </div></section>
 <section style="padding-bottom:64px"><div class="wrap">
-<div class="view" role="tablist" aria-label="정렬"><button type="button" role="tab" id="vb-jcr" aria-selected="true" data-v="jcr">JCR rank</button><button type="button" role="tab" id="vb-year" aria-selected="false" data-v="year">Year</button></div>
-<div id="v-jcr">{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><p class="tn">{n}</p><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,n,L in TIERS if L)}</div>
-<div id="v-year" hidden>{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}</div>
+<div id="v-year">{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}</div>
 <p class="empty" id="none">No papers match that search.</p>
 </div></section>
 <script>{{
@@ -454,7 +452,6 @@ q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;
 for(const li of items){{const hit=!v||li.textContent.toLowerCase().includes(v);li.hidden=!hit;if(hit)n++}}
 for(const g of document.querySelectorAll('.pg')){{g.hidden=![...g.querySelectorAll('li')].some(l=>!l.hidden)}}
 none.style.display=n?'none':'block'}});
-for(const b of document.querySelectorAll('.view button'))b.addEventListener('click',()=>{{for(const x of document.querySelectorAll('.view button'))x.setAttribute('aria-selected',x===b);document.getElementById('v-jcr').hidden=b.dataset.v!=='jcr';document.getElementById('v-year').hidden=b.dataset.v!=='year'}});
 }}</script>'''
 
 # ---------- NEWS ----------
