@@ -143,7 +143,8 @@ def pub_li(p):
                   f'<span class="jcr">JCR top {pct}% · {html.escape(cat)}</span></p>')
         else:
             mt = (f'<p class="pm">' + (f'<span class="if">IF {IF}</span>' if IF!='—' else '') +
-                  f'<span class="jcr">{html.escape(cat)}</span></p>')
+                  (f'<span class="q {q.lower()}">{q}</span>' if q.startswith('Q') else '') +
+                  f'<span class="jcr">{"JCR · " if q.startswith("Q") else ""}{html.escape(cat)}</span></p>')
     return f'<li><p class="pt">{html.escape(t)}{tg}</p><p class="pv"><i>{html.escape(venue)}</i>{det}</p>{mt}<p class="pa">{bold_group(au)}</p></li>'
 
 # ---------- HOME ----------
@@ -420,7 +421,7 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 .pm{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600}}
 .pm span{{padding:2px 9px;border-radius:99px;white-space:nowrap}}
 .pm .if{{background:var(--ink);color:var(--bg)}}
-.pm .q{{background:var(--v);color:#fff}}.pm .q2{{background:var(--mute)}}
+.pm .q{{background:var(--v);color:#fff}}.pm .q2,.pm .q3{{background:var(--mute)}}
 .pm .jcr{{border:1px solid var(--line);color:var(--mute);font-weight:500}}
 .stats{{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}}
 .stats b{{display:block;font:700 30px/1 "Space Grotesk",sans-serif}}.stats span{{font-size:14px;color:var(--mute)}}
