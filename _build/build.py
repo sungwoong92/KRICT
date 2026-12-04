@@ -400,12 +400,12 @@ ol.pl li{{padding:18px 0;border-bottom:1px solid var(--line)}}
 </style>
 <section class="ph"><div class="wrap"><h1>Publications</h1>
 <p>Group members in bold · † equal contribution · * corresponding author · IF and JCR rank as of publication</p>
-<div class="stats"><div><b>{len(Y2026+Y2025+BEFORE)}</b><span>papers published or in press</span></div><div><b>{sum(1 for p in Y2026+Y2025+BEFORE if any(p[0].startswith(k) and v[3]=='Q1' for k,v in METRICS.items()))}</b><span>in JCR Q1 journals</span></div><div><b>{sum(1 for p in Y2026+Y2025+BEFORE if any(p[0].startswith(k) and float(v[0])>=10 for k,v in METRICS.items()))}</b><span>with IF ≥ 10</span></div><div><b>{len(INPREP+REVIEW)}</b><span>in preparation or under review</span></div></div>
+
 <nav class="jump" aria-label="Jump to year">{''.join(f'<a href="#{i}">{t}</a>' for i,t,_ in groups)}</nav>
 <div class="find"><label for="q" class="mute" style="font-size:14px">Search titles, journals or authors</label><input id="q" type="search" placeholder="e.g. MoS₂, Nano Energy, Hong" autocomplete="off"></div>
 </div></section>
 <section style="padding-bottom:64px"><div class="wrap">
-{''.join(f'<div class="pg" id="{i}"><h2>{t} <small>{len(L)}</small></h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}
+{''.join(f'<div class="pg" id="{i}"><h2>{t}</h2><ol class="pl">{"".join(pub_li(p) for p in L)}</ol></div>' for i,t,L in groups)}
 <p class="empty" id="none">No papers match that search.</p>
 </div></section>
 <script>{{
