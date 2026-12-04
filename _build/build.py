@@ -214,7 +214,7 @@ home = f'''<style>
 <section class="band panel"><div class="wrap">
 <div class="sec-h"><h2>Life</h2><a href="news.html">연구실 소식 전체 보기 →</a></div>
 <ul class="newsl">
-<li><time>2026.09</time><span>K-GRC 국제협력사업 수행 in Saint Louis — 배상훈 교수님 (WashU)</span></li>
+<li><time>2026</time><span>NST–NIMS Joint Workshop in Tsukuba 발표</span></li>
 <li><time>2026.04</time><span>백승원 학생 합류 (UNIST 석사과정)</span></li>
 <li><time>2025.12</time><span>연구실 첫 논문 — C.-J. Kim et al., <i>Adv. Sci.</i>, Inside Front Cover 선정</span></li>
 </ul>
@@ -469,12 +469,10 @@ YEARS = [
   ('','연구실 생활','그룹 식사 — 승훈, 성연, 준호',['group-meal.jpg']),
   ('','공동연구','RIST 본원 방문 — 송한덕 수석님 (RIST)',['rist-visit.jpg']),
   ('','공동연구','포항 그래핀스퀘어 공장 방문 및 공동연구 협의 — 홍병희 교수님 (서울대) & 채현',['graphene-square.jpg']),
-  ('2026.09','국제협력','K-GRC 국제협력사업 수행 in Saint Louis — 배상훈 교수님 (Washington University in St. Louis), 임순민·강세원 박사님',['washu-meeting.jpg','washu-dinner.jpg','washu-gate.jpg']),
   ('','초청 세미나','방열 분석 분야 전문가 초청 세미나 — 김남렬 박사님 (KIST)',['seminar-thermal.jpg']),
   ('','공동연구','공동연구 협의 이후 뒤풀이 — 이승기 교수님·남태원 교수님 (부산대), 배수강 박사님 (KIST)',['meetup-pnu.jpg']),
   ('','연구실 생활','스승의 날 — 승훈, 채현, 성연, 감사합니다!',['teachers-day.jpg']),
   ('','공동연구','공동연구 협의 이후 뒤풀이 — 박상기 박사님 (KIST), 조유장 박사님 (KAIST)',['mrs-hawaii.jpg']),
-  ('','학회','MRS Spring Meeting 2026 in Hawaii 참석',['meetup-kist.jpg']),
   ('','연구실 생활','봄 캠핑 — 승훈, 채현, 성연',['camping.jpg','gathering.jpg']),
  ]),
  ('2025', [
