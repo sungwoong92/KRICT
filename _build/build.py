@@ -359,7 +359,6 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <li><span>2024–</span>Senior Researcher, KRICT</li>
 <li><span>2023–24</span>Senior Researcher, POSCO-RIST</li>
 <li><span>2022–23</span>Staff Engineer, Samsung Electronics Semiconductor R&amp;D Center</li>
-<li><span>2023</span>Postdoc, Sungkyunkwan University (SKKU)</li>
 <li><span>2021</span>Postdoc, Seoul National University (SNU)</li>
 <li><span>2018–19</span>Research Intern, KIST</li>
 </ul></div><div><h3>Education</h3><ul><li><span>2021</span>Ph.D., Seoul National University</li></ul></div></div>
