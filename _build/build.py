@@ -58,8 +58,8 @@ def mark(cls=''):
 <rect x="4" y="54.5" width="56" height="3.4" rx="1.5" fill="var(--film)" opacity=".3"/>
 <circle cx="29.6" cy="42" r="4.4" fill="var(--o)"/></svg>'''
 
-LANG = {'news.html': 'ko', 'join.html': 'ko'}
-PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('join.html','Join us')]
+LANG = {'news.html': 'ko', 'join.html': 'ko', 'management.html': 'ko'}
+PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('join.html','Join us'),('management.html','Management')]
 
 FAVICON = ('data:image/svg+xml,' + re.sub(r'\s+',' ',mark().replace('var(--v)','%234b22e8').replace('var(--film)','%23121418').replace('var(--o)','%23f2541b').replace('class=""','xmlns="http://www.w3.org/2000/svg"')).replace('"',"'"))
 
@@ -638,7 +638,26 @@ dataset = f'''<style>
 <p class="mute" style="margin-top:20px;font-size:14px">Peak fluence F = 2E/(πw₀²) is twice the average fluence; please report peak values. Unpublished results stay inside the members-only inbox and are never shown on this site.</p>
 </div></section>'''
 
+# Management: members-only page; its content is stored encrypted (AES-GCM, key from the password with PBKDF2) so the public files reveal nothing
+MG_ENC = (pathlib.Path(__file__).resolve().parent/'management.enc.json').read_text() if (pathlib.Path(__file__).resolve().parent/'management.enc.json').exists() else '{}'
+management = f"""<section class="ph"><div class="wrap"><h1>Management</h1><p>연구실 구성원 전용 · Members only</p></div></section>
+<section class="band"><div class="wrap">
+<form id="mgForm" class="mg-lock" autocomplete="off"><label for="mgPw">비밀번호</label><div class="mg-row"><input id="mgPw" type="password" required><button class="btn" type="submit">열기</button></div><p id="mgMsg" class="mute"></p></form>
+<div id="mgBody" hidden></div>
+</div></section>
+<style>.mg-lock{{max-width:420px}}.mg-lock label{{font-weight:700;display:block;margin-bottom:6px}}.mg-row{{display:flex;gap:8px}}.mg-row input{{flex:1;min-height:44px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}}</style>
+<script type="application/json" id="mgData">{MG_ENC.replace('<','\\u003c')}</script>
+<script>
+(function(){{const d=JSON.parse(document.getElementById('mgData').textContent||'{{}}'),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open(pw){{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({{name:'PBKDF2',salt:b64(d.salt),iterations:d.it,hash:'SHA-256'}},base,{{name:'AES-GCM',length:256}},false,['decrypt']);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({{name:'AES-GCM',iv:b64(d.iv)}},key,b64(d.ct)))}}
+document.getElementById('mgForm').addEventListener('submit',async e=>{{e.preventDefault();const m=document.getElementById('mgMsg');m.textContent='확인 중…';
+ try{{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;try{{window.goatcounter&&window.goatcounter.count({{path:'management-unlock',title:'Management unlock',event:true}})}}catch(_){{}}}}
+ catch(_){{m.textContent='비밀번호가 맞지 않습니다.'}}}});}})();
+</script>"""
+
 DESC = f'{NAME} ({FULL}) at KRICT: {TAG}.'
-for (f,t),b in zip(PAGES,[home,research,team,pubs,news,join]):
+for (f,t),b in zip(PAGES,[home,research,team,pubs,news,join,management]):
     (OUT/f).write_text(page(f, t if f!='index.html' else FULL, b, DESC))
 print('ok')

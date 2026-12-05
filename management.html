@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management · MMPL</title>
+<meta name="description" content="MMPL (Mix-and-Match Processing Lab) at KRICT: Non-equilibrium materials processing with laser, plasma, and beyond.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true'> <path d='M4 3 L22 3 L30.6 39 L28.6 39 Z' fill='%234b22e8' opacity='.92'/> <path d='M37 38 C37 29 43 21 53 19' fill='none' stroke='%234b22e8' stroke-width='2.8' stroke-linecap='round' opacity='.5'/> <path d='M41 39 C42 32 47 27 57 25.5' fill='none' stroke='%234b22e8' stroke-width='2.8' stroke-linecap='round' opacity='.78'/> <path d='M45 39.5 C47 35.5 51 33 60 32.5' fill='none' stroke='%234b22e8' stroke-width='2.8' stroke-linecap='round'/> <rect x='4' y='42' width='56' height='4.6' rx='1.5' fill='%23121418'/> <rect x='4' y='48.5' width='56' height='4' rx='1.5' fill='%23121418' opacity='.6'/> <rect x='4' y='54.5' width='56' height='3.4' rx='1.5' fill='%23121418' opacity='.3'/> <circle cx='29.6' cy='42' r='4.4' fill='%23f2541b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="MMPL home"><svg class="" viewBox="0 0 64 64" aria-hidden="true">
+<path d="M4 3 L22 3 L30.6 39 L28.6 39 Z" fill="var(--v)" opacity=".92"/>
+<path d="M37 38 C37 29 43 21 53 19" fill="none" stroke="var(--v)" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>
+<path d="M41 39 C42 32 47 27 57 25.5" fill="none" stroke="var(--v)" stroke-width="2.8" stroke-linecap="round" opacity=".78"/>
+<path d="M45 39.5 C47 35.5 51 33 60 32.5" fill="none" stroke="var(--v)" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="4" y="42" width="56" height="4.6" rx="1.5" fill="var(--film)"/>
+<rect x="4" y="48.5" width="56" height="4" rx="1.5" fill="var(--film)" opacity=".6"/>
+<rect x="4" y="54.5" width="56" height="3.4" rx="1.5" fill="var(--film)" opacity=".3"/>
+<circle cx="29.6" cy="42" r="4.4" fill="var(--o)"/></svg><span>MMPL <small>Mix-and-Match Processing Lab</small></span></a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="team.html">Team</a><a href="publications.html">Publications</a><a href="news.html">Life</a><a href="join.html">Join us</a><a href="management.html" aria-current="page">Management</a></nav>
+</div></header>
+<main>
+<section class="ph"><div class="wrap"><h1>Management</h1><p>연구실 구성원 전용 · Members only</p></div></section>
+<section class="band"><div class="wrap">
+<form id="mgForm" class="mg-lock" autocomplete="off"><label for="mgPw">비밀번호</label><div class="mg-row"><input id="mgPw" type="password" required><button class="btn" type="submit">열기</button></div><p id="mgMsg" class="mute"></p></form>
+<div id="mgBody" hidden></div>
+</div></section>
+<style>.mg-lock{max-width:420px}.mg-lock label{font-weight:700;display:block;margin-bottom:6px}.mg-row{display:flex;gap:8px}.mg-row input{flex:1;min-height:44px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
+<script type="application/json" id="mgData">{"v": 1, "kdf": "PBKDF2-SHA256", "it": 250000, "salt": "Zu6RjOUQm8uBojAFaqv6OQ==", "iv": "op5NSfKQ2NaaRi9F", "ct": "ysF8DmLnpNoWdeq4UEdnyR3OA4j6ToC3Qrc/1utZVqgHsa2g42exT6URcAmmkaONpQl723NFDyQdIWnhnBjbU0gQAattT84KZZEKRQu2P+cNSu4IZ++LuFF6/ABMVQHG6Z1zmksEwFP5FpzKdwI/zOv5f2W4EciP9EQPZ5CZvzgezZdSZHPKp1gFsnlTLbT5wCESG414tBUUtpkoki7kBrtIyyFP9Erm9r1NQFaO1BztEbNbW3gDNbsGGULce1MgAzrdHrVa4bm5IRmLPPTcjQ0UbDxuNVzamItaQx3c/UYXNRDxD5KuePNXtONryTp505nIwHX3Igmb4DnzLyy+mdKUz2wJQNRFFBfU8c0AAYpq/h37Gz5aQeM="}</script>
+<script>
+(function(){const d=JSON.parse(document.getElementById('mgData').textContent||'{}'),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct)))}
+document.getElementById('mgForm').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('mgMsg');m.textContent='확인 중…';
+ try{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;try{window.goatcounter&&window.goatcounter.count({path:'management-unlock',title:'Management unlock',event:true})}catch(_){}}
+ catch(_){m.textContent='비밀번호가 맞지 않습니다.'}});})();
+</script>
+</main>
+<footer><div class="wrap">
+<div><strong>MMPL · Mix-and-Match Processing Lab</strong>Non-equilibrium materials processing with laser, plasma, and beyond.</div>
+<div><strong>Address</strong>Thin Film Materials Research Center, Bldg N1, Room 312<br>Korea Research Institute of Chemical Technology (KRICT)<br>141 Gajeong-ro, Yuseong-gu, Daejeon 34114, Korea</div>
+<div><strong>Contact</strong><span class="nw">Sungwoong Park, Ph.D.</span><br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
+</div></footer>
+<script src="assets/laser.js" defer></script>
+</body>
+</html>
