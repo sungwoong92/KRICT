@@ -90,7 +90,7 @@ def page(fname, title, body, desc):
 <footer><div class="wrap">
 <div><strong>{NAME} · {FULL}</strong>{TAG}.</div>
 <div><strong>Address</strong>Thin Film Materials Research Center, Bldg N1, Room 312<br>Korea Research Institute of Chemical Technology (KRICT)<br>141 Gajeong-ro, Yuseong-gu, Daejeon 34114, Korea</div>
-<div><strong>Contact</strong><span class="nw">Sungwoong Park, Ph.D.</span><br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br>Office +82-42-860-7365</div>
+<div><strong>Contact</strong><span class="nw">Sungwoong Park, Ph.D.</span><br><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a><br><span class="nw">Office +82-42-860-7365</span></div>
 </div></footer>
 <script src="assets/laser.js" defer></script>
 </body>
@@ -351,6 +351,7 @@ team = f'''<style>
 .pi .kick{{margin-bottom:4px!important;font-size:14px}}.pi h2{{font-size:24px!important;line-height:1.15}}.pi .mute{{font-size:15px!important}}
 .pi>div>p:not(.kick):not(.mute),.cvs,.ri{{clear:both}}}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:28px}}
+@media(max-width:600px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}.grid .m{{padding:12px}}.grid .m h3{{font-size:16px}}.grid .m p{{font-size:13px;word-break:break-word}}.grid .m .av{{margin-bottom:10px}}.grid .m a{{font-size:12px;word-break:break-all}}}}
 .m{{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}}
 .m img.av{{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:14px;display:block}}
 img.av{{width:100%;height:auto;object-fit:cover;display:block}}
@@ -374,7 +375,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <h2 style="font-size:clamp(24px,2.4vw,32px)"><span class="nw">Sungwoong Park,</span> <span class="nw">Ph.D.</span></h2>
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
-<p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · Office +82-42-860-7365</p>
+<p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · <span class="nw">Office +82-42-860-7365</span></p>
 <p style="margin-top:8px"><a href="https://scholar.google.com/citations?user=kG1duhsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a> · <a href="https://orcid.org/0000-0002-5958-4050" target="_blank" rel="noopener">ORCID ↗</a></p>
 <div class="cvs"><div><h3>Experience</h3><ul>
 <li><span>2024–</span>Senior Researcher, KRICT</li>
