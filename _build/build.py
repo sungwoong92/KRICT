@@ -550,8 +550,8 @@ news = f"""<style>
 .ev time{{font-size:13px;color:var(--mute);margin-left:8px}}
 .ev p{{margin-top:8px;font-size:15px}}
 .ev .nt{{background:var(--panel);display:flex;align-items:flex-start}}
-.ev .feat{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;border-color:var(--ink)}}
-.ev .feat .shot{{background:var(--panel);padding:14px;border-right:1px solid var(--line)}}
+.ev .feat{{grid-column:1/-1;display:grid;grid-template-columns:1fr;border-color:var(--ink)}}
+.ev .feat .shot{{background:var(--panel);padding:14px;border-bottom:1px solid var(--line)}}
 .ev .feat img{{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);object-fit:contain;min-height:0}}
 .ev .feat .tx{{padding:22px 26px}}.ev .feat p{{font-size:16px;line-height:1.7}}.ev .feat p.cr{{font-size:13px;color:var(--mute)}}
 @media(max-width:820px){{.ev .feat{{grid-template-columns:1fr}}.ev .feat .shot{{border-right:0;border-bottom:1px solid var(--line)}}}}
