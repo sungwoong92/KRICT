@@ -220,7 +220,7 @@ home = f'''<style>
 <section class="band panel"><div class="wrap">
 <div class="sec-h"><h2>Life</h2><a href="news.html">연구실 소식 전체 보기 →</a></div>
 <ul class="newsl">
-<li><time>2026.12</time><span><a href="news.html#nela">레이저 공정 시뮬레이터 <b>NELA</b> 개발</a></span></li>
+<li><time>2026.12</time><span><a href="news.html#nela"><b>NELA 1.0</b> 개발</a></span></li>
 <li><time>2026</time><span>NST–NIMS Joint Workshop in Tsukuba 발표</span></li>
 <li><time>2025.12</time><span>연구실 첫 논문 — C.-J. Kim et al., <i>Adv. Sci.</i>, Inside Front Cover 선정</span></li>
 </ul>
@@ -481,7 +481,7 @@ none.style.display=n?'none':'block'}});
 # ---------- NEWS ----------
 # Each year: newest first, in the order of the old site's LIFE / 2026 pages.
 # (date or '', tag, text, [photos])
-NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Analyzer)는 소재와 층, 파장과 에너지를 고르면 공정 창과 장비 레시피를 바로 제시하고, 문헌과 실측 데이터로 스스로 학습해 점점 정확해지는 MMPL의 레이저 공정 설계 도구입니다. <i>Controlling Matter through Energy.</i>')
+NELA_TEXT = ('<b>NELA 1.0을 개발했습니다.</b> NELA(Non-Equilibrium Laser Analyzer)는 물리 모델과 실험 데이터를 함께 쓰는 MMPL의 레이저 소재 공정 플랫폼입니다. 공정과 소재를 고르면 공정 조건을 제시하고, 연구실 실험 데이터와 최신 문헌이 쌓일수록 예측을 보정해 나갑니다. <i>Controlling Matter through Energy.</i>')
 YEARS = [
  ('2026', [
   ('2026.12','개발',NELA_TEXT,['nela-2026-12c.jpg'],'nela'),
@@ -509,7 +509,7 @@ YEARS = [
 def news_item(d,k,t,ims,feat=None):
     date = f'<time>{d}</time>' if d else ''
     if feat:
-        alt = 'NELA · Non-Equilibrium Laser Analyzer · 레이저 공정 시뮬레이터'
+        alt = 'NELA 1.0 · Non-Equilibrium Laser Analyzer'
         return f'<article class="feat" id="{feat}"><div class="shot"><img src="assets/img/news/{ims[0]}" alt="{alt}" loading="lazy"></div><div class="tx"><span class="tag">{k}</span>{date}<p>{t}</p></div></article>'
     if ims:
         alt = html.escape(re.sub('<[^>]+>','',t))
