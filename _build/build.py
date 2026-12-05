@@ -503,8 +503,6 @@ YEARS = [
   ('','연구실 생활','홈페이지 런칭',[]),
   ('2025.03','논문','김찬진 학생 리뷰 논문 게재 — <i>Applied Science and Convergence Technology</i>',[]),
  ]),
- ('2024', [
- ]),
 ]
 
 def news_item(d,k,t,ims,feat=None):
