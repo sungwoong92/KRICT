@@ -221,6 +221,7 @@ home = f'''<style>
 <div class="sec-h"><h2>Life</h2><a href="news.html">연구실 소식 전체 보기 →</a></div>
 <ul class="newsl">
 <li><time>2026.12</time><span><a href="news.html#nela">레이저 공정 시뮬레이터 <b>NELA</b> 개발</a></span></li>
+<li><time>2026</time><span>NST–NIMS Joint Workshop in Tsukuba 발표</span></li>
 <li><time>2025.12</time><span>연구실 첫 논문 — C.-J. Kim et al., <i>Adv. Sci.</i>, Inside Front Cover 선정</span></li>
 </ul>
 </div></section>
