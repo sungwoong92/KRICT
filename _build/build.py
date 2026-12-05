@@ -59,7 +59,7 @@ def mark(cls=''):
 <circle cx="29.6" cy="42" r="4.4" fill="var(--o)"/></svg>'''
 
 LANG = {'news.html': 'ko', 'join.html': 'ko'}
-PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','연구소식'),('join.html','Join us')]
+PAGES = [('index.html','Home'),('research.html','Research'),('team.html','Team'),('publications.html','Publications'),('news.html','Life'),('join.html','Join us')]
 
 FAVICON = ('data:image/svg+xml,' + re.sub(r'\s+',' ',mark().replace('var(--v)','%234b22e8').replace('var(--film)','%23121418').replace('var(--o)','%23f2541b').replace('class=""','xmlns="http://www.w3.org/2000/svg"')).replace('"',"'"))
 
@@ -218,10 +218,10 @@ home = f'''<style>
 </div></section>
 
 <section class="band panel"><div class="wrap">
-<div class="sec-h"><h2>연구소식</h2><a href="news.html">연구소식 전체 보기 →</a></div>
+<div class="sec-h"><h2>Life</h2><a href="news.html">연구실 소식 전체 보기 →</a></div>
 <ul class="newsl">
-<li><time>2026.12</time><span><a href="news.html#nela">레이저 공정 시뮬레이터 <b>NELA</b> 개발</a> — 실측과 최신 논문으로 계속 학습하는 연구실 공정 설계 도구</span></li>
-{HOME_PAPER}<li><time>2026.04</time><span>백승원 학생 합류 (UNIST 석사과정)</span></li>
+<li><time>2026.12</time><span><a href="news.html#nela">레이저 공정 시뮬레이터 <b>NELA</b> 개발</a></span></li>
+<li><time>2026.04</time><span>백승원 학생 합류 (UNIST 석사과정)</span></li>
 <li><time>2025.12</time><span>연구실 첫 논문 — C.-J. Kim et al., <i>Adv. Sci.</i>, Inside Front Cover 선정</span></li>
 </ul>
 </div></section>
@@ -480,11 +480,7 @@ none.style.display=n?'none':'block'}});
 # ---------- NEWS ----------
 # Each year: newest first, in the order of the old site's LIFE / 2026 pages.
 # (date or '', tag, text, [photos])
-NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Authoring)는 MMPL이 직접 만든 레이저 공정 설계 도구입니다. '
-  '공정과 박막 적층을 고르면 막·계면·기판의 빛 흡수와 열을 함께 풀어, 목표 온도에 닿는 공정 창과 연구실 장비의 파워·반복률·스캔 속도 레시피를 바로 제시합니다.'
-  '</p><p>연구실에서 쌓이는 실측과 최신 논문을 계속 학습해 예측이 점점 정확해지고, 원하는 결과에서 거꾸로 레이저와 조건을 찾는 역설계, 반응·결정상 예측, 민감도 분석, Origin용 데이터 내보내기까지 한 화면에서 이어집니다. '
-  '지우기·쓰기·조형·웰딩·시딩 다섯 공정을 하나로 묶는 MMPL의 플랫폼이 이제 계산에서도 시작됩니다.'
-  '</p><p class="cr">연구실 내부 도구로 운영합니다 · 만든 사람 박성웅 · 함께한 사람 박채현, 이승훈, 오성연, 백승원')
+NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Authoring)는 공정과 박막 구조를 고르면 공정 창과 장비 레시피를 바로 제시하고, 실측 데이터가 쌓일수록 더 정확해지는 MMPL의 레이저 공정 설계 도구입니다.')
 YEARS = [
  ('2026', [
   ('2026.12','개발',NELA_TEXT,['nela-2026-12.jpg'],'nela'),
@@ -563,9 +559,9 @@ news = f"""<style>
 .pn h3{{font-size:16px;margin:0 0 8px}}
 .pn ul{{margin:0;padding-left:18px;display:grid;gap:6px}}.pn li{{font-size:15px}}.pn li i{{color:var(--mute)}}
 </style>
-<section class="ph"><div class="wrap"><h1>연구소식</h1><p>개발 · 논문 · 연구실 이야기</p>
+<section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식</p>
 <nav class="jump" aria-label="연도 바로가기" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">{''.join(f'<a class="btn ghost" href="#y{y}" style="min-height:40px">{y}</a>' for y,_ in YEARS)}</nav></div></section>
-<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2>' + (f'<div class="ev">{"".join(news_item(*it) for it in items if len(it)>4)}</div>' if any(len(it)>4 for it in items) else '') + papers_block(y) + f'<div class="ev" style="margin-top:22px">{"".join(news_item(*it) for it in items if len(it)<5)}</div></section>' for y,items in YEARS)}</div>
+<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2>' + (f'<div class="ev">{"".join(news_item(*it) for it in items if len(it)>4)}</div>' if any(len(it)>4 for it in items) else '') + f'<div class="ev" style="margin-top:22px">{"".join(news_item(*it) for it in items if len(it)<5)}</div></section>' for y,items in YEARS)}</div>
 """
 
 # ---------- JOIN ----------
