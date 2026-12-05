@@ -483,7 +483,7 @@ none.style.display=n?'none':'block'}});
 NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Authoring)는 공정과 박막 구조를 고르면 공정 창과 장비 레시피를 바로 제시하고, 실측 데이터가 쌓일수록 더 정확해지는 MMPL의 레이저 공정 설계 도구입니다.')
 YEARS = [
  ('2026', [
-  ('2026.12','개발',NELA_TEXT,['nela-2026-12.jpg'],'nela'),
+  ('2026.12','개발',NELA_TEXT,['nela-2026-12b.jpg'],'nela'),
   ('2026.04','합류','백승원 학생이 연구실에 합류했습니다. (UNIST 석사과정, ALD·박막 치밀화)',[]),
   ('2026.03','합류','박채현 연구원이 연구실에 합류했습니다. (석사후연구원, 필러 웰딩·방열)',[]),
   ('2026.02','합류','오성연 학생이 연구실에 합류했습니다. (고려대 석사과정, 마이크로·나노 구조)',[]),
@@ -551,8 +551,8 @@ news = f"""<style>
 .ev p{{margin-top:8px;font-size:15px}}
 .ev .nt{{background:var(--panel);display:flex;align-items:flex-start}}
 .ev .feat{{grid-column:1/-1;display:grid;grid-template-columns:1fr;border-color:var(--ink)}}
-.ev .feat .shot{{background:var(--panel);padding:14px;border-bottom:1px solid var(--line)}}
-.ev .feat img{{width:100%;height:auto;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.12);object-fit:contain;min-height:0}}
+.ev .feat .shot{{padding:14px 14px 0}}
+.ev .feat img{{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);object-fit:contain;min-height:0}}
 .ev .feat .tx{{padding:22px 26px}}.ev .feat p{{font-size:16px;line-height:1.7}}.ev .feat p.cr{{font-size:13px;color:var(--mute)}}
 @media(max-width:820px){{.ev .feat{{grid-template-columns:1fr}}.ev .feat .shot{{border-right:0;border-bottom:1px solid var(--line)}}}}
 .pn{{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--panel)}}
