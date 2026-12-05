@@ -480,10 +480,10 @@ none.style.display=n?'none':'block'}});
 # ---------- NEWS ----------
 # Each year: newest first, in the order of the old site's LIFE / 2026 pages.
 # (date or '', tag, text, [photos])
-NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Authoring)는 공정과 박막 구조를 고르면 공정 창과 장비 레시피를 바로 제시하고, 실측 데이터가 쌓일수록 더 정확해지는 MMPL의 레이저 공정 설계 도구입니다.')
+NELA_TEXT = ('<b>레이저 공정 시뮬레이터 NELA를 개발했습니다.</b> NELA(Non-Equilibrium Laser Analyzer)는 소재와 층, 파장과 에너지를 고르면 공정 창과 장비 레시피를 바로 제시하고, 문헌과 실측 데이터로 스스로 학습해 점점 정확해지는 MMPL의 레이저 공정 설계 도구입니다. <i>Controlling Matter through Energy.</i>')
 YEARS = [
  ('2026', [
-  ('2026.12','개발',NELA_TEXT,['nela-2026-12b.jpg'],'nela'),
+  ('2026.12','개발',NELA_TEXT,['nela-2026-12c.jpg'],'nela'),
   ('','초청 강연','KIST 전북분원 초청세미나 — 레이저 공정을 활용한 복합소재 구조제어 기술 발표',['kist-jeonbuk.jpg']),
   ('','초청 강연','경기대학교 초청세미나 — 학부생 대상 저온 박막 공정 기술 발표',['kyonggi-lecture.jpg']),
   ('','초청 세미나','2차원 소재 분야 전문가 초청 세미나 — 문지윤 교수님 (동국대)',['seminar-2d.jpg']),
@@ -498,7 +498,6 @@ YEARS = [
   ('','연구실 생활','봄 캠핑 — 승훈, 채현, 성연',['camping.jpg','gathering.jpg']),
  ]),
  ('2025', [
-  ('2025.12.23','연구실 생활','연말 Home Coming Day',['homecoming-2025.jpg']),
   ('2025.12','논문','연구실 첫 연구 논문 게재 — C.-J. Kim et al., <i>Adv. Sci.</i> 12, 47, e13887. Inside Front Cover 선정! 찬진 학생 첫 논문 축하합니다.',['inside-cover.png']),
   ('','연구실 생활','오피스 셋업 — N1동 312호',['office.jpg']),
   ('','연구실 생활','홈페이지 런칭',[]),
@@ -509,7 +508,7 @@ YEARS = [
 def news_item(d,k,t,ims,feat=None):
     date = f'<time>{d}</time>' if d else ''
     if feat:
-        alt = 'NELA 레이저 공정 시뮬레이터 첫 화면'
+        alt = 'NELA · Non-Equilibrium Laser Analyzer · 레이저 공정 시뮬레이터'
         return f'<article class="feat" id="{feat}"><div class="shot"><img src="assets/img/news/{ims[0]}" alt="{alt}" loading="lazy"></div><div class="tx"><span class="tag">{k}</span>{date}<p>{t}</p></div></article>'
     if ims:
         alt = html.escape(re.sub('<[^>]+>','',t))

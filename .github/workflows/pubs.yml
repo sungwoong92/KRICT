@@ -1,7 +1,7 @@
-name: Sync publications (weekly)
+name: Sync publications (monthly)
 on:
   schedule:
-    - cron: '17 21 * * 0'   # Mondays 06:17 KST
+    - cron: '17 21 1 * *'   # 2nd of each month 06:17 KST
   workflow_dispatch:
   push:
     paths: [_build/update_pubs.py, .github/workflows/pubs.yml, _build/pubs_exclude.txt]
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A _build/pubs_links.json _build/pubs_auto.json *.html
-          git diff --cached --quiet || git commit -m "Publications: weekly sync from OpenAlex (ORCID 0000-0002-5958-4050)"
+          git diff --cached --quiet || git commit -m "Publications: monthly sync from OpenAlex (ORCID 0000-0002-5958-4050)"
           git push
