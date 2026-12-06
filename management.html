@@ -31,7 +31,7 @@
 <div id="mgBody" hidden></div>
 </div></section>
 <style>.mg-lock{max-width:420px}.mg-lock label{font-weight:700;display:block;margin-bottom:6px}.mg-row{display:flex;gap:8px}.mg-row input{flex:1;min-height:44px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
-<script type="application/json" id="mgData">{"v": 1, "kdf": "PBKDF2-SHA256", "it": 250000, "salt": "Zu6RjOUQm8uBojAFaqv6OQ==", "iv": "op5NSfKQ2NaaRi9F", "ct": "ysF8DmLnpNoWdeq4UEdnyR3OA4j6ToC3Qrc/1utZVqgHsa2g42exT6URcAmmkaONpQl723NFDyQdIWnhnBjbU0gQAattT84KZZEKRQu2P+cNSu4IZ++LuFF6/ABMVQHG6Z1zmksEwFP5FpzKdwI/zOv5f2W4EciP9EQPZ5CZvzgezZdSZHPKp1gFsnlTLbT5wCESG414tBUUtpkoki7kBrtIyyFP9Erm9r1NQFaO1BztEbNbW3gDNbsGGULce1MgAzrdHrVa4bm5IRmLPPTcjQ0UbDxuNVzamItaQx3c/UYXNRDxD5KuePNXtONryTp505nIwHX3Igmb4DnzLyy+mdKUz2wJQNRFFBfU8c0AAYpq/h37Gz5aQeM="}</script>
+<script type="application/json" id="mgData">{"v": 1, "kdf": "PBKDF2-SHA256", "it": 250000, "salt": "eShynKjpjnLW+2TSrDgfGw==", "iv": "La4Vbe8fWG4NxROu", "ct": "48DPVNdZMr7LNlUGMGqptncGZHDBPyrP3AFbAqij3cQnmCuWGAyTeTsFd12urdPA+c4EVjFDmgff3n9O2/D/ooKSyPfhGygvxq+qMzonavMVX1//vyrnNBflBrBAVMnRY3BbAD0V+Zp+2BAtLGVM3GwdwbPz0GQFBCQqEVbObpzae/O8iFZ6097Xy2LLqKupYbAW91ctlsM3Tp+6tvsnvqr7kpdzQ97eCRnBPiD2MOTr6UiU1kj3CP7QhcA3WOb82SdMnxjBXQCV7Ei7mx8xFSeiuA+YG7S+rM6485EtTK2M3BFfFiUwtgmgmt8LumuohucHJXdz75ueM3+9ESnOoob1/ExbvCk40hMnzcA68X7fQHc8aXTbvCw="}</script>
 <script>
 (function(){const d=JSON.parse(document.getElementById('mgData').textContent||'{}'),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
