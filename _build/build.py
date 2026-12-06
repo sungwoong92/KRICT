@@ -23,6 +23,8 @@ for _e in AUTO:   # newly published papers found by the weekly sync
             if len(_k) > 12 and _norm(_e['title']).startswith(_k): _L.remove(_q)
 
 OUT = pathlib.Path(__file__).resolve().parent.parent
+# visitor counting (no cookies, no personal data); the Management page shows the totals after unlock
+GOATCOUNTER = 'mmpl-krict'
 
 # papers feed the news page: every published paper of a year shows in that year's section, and the newest one on the home page
 def paper_years():
@@ -78,6 +80,7 @@ def page(fname, title, body, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -654,9 +657,10 @@ async function open(pw){{const base=await crypto.subtle.importKey('raw',new Text
  const key=await crypto.subtle.deriveKey({{name:'PBKDF2',salt:b64(d.salt),iterations:d.it,hash:'SHA-256'}},base,{{name:'AES-GCM',length:256}},false,['decrypt']);
  return new TextDecoder().decode(await crypto.subtle.decrypt({{name:'AES-GCM',iv:b64(d.iv)}},key,b64(d.ct)))}}
 document.getElementById('mgForm').addEventListener('submit',async e=>{{e.preventDefault();const m=document.getElementById('mgMsg');m.textContent='확인 중…';
- try{{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;try{{window.goatcounter&&window.goatcounter.count({{path:'management-unlock',title:'Management unlock',event:true}})}}catch(_){{}}}}
+ try{{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;try{{window.mmplVisitors&&window.mmplVisitors(document.getElementById('mgPw').value)}}catch(_){{}}try{{window.goatcounter&&window.goatcounter.count({{path:'management-unlock',title:'Management unlock',event:true}})}}catch(_){{}}}}
  catch(_){{m.textContent='비밀번호가 맞지 않습니다.'}}}});}})();
-</script>"""
+</script>
+<script src="assets/visitors.js" defer></script>"""
 
 DESC = f'{NAME} ({FULL}) at KRICT: {TAG}.'
 for (f,t),b in zip(PAGES,[home,research,team,pubs,news,join,management]):

@@ -1,0 +1,39 @@
+name: Visitor stats (every 3 hours, members only)
+# Pulls visitor counts and locations from GoatCounter, encrypts them with the Management password and
+# force-pushes the single file to the "stats" branch (keeps main's history clean). The Management page reads it after unlock.
+# Needs repository secrets GOATCOUNTER_TOKEN and MG_PASSWORD; without them the job does nothing.
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: visitor-stats, cancel-in-progress: true}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Fetch from GoatCounter and encrypt
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          MG_PASSWORD: ${{ secrets.MG_PASSWORD }}
+        run: |
+          pip install --quiet cryptography
+          python _build/visitors.py "$RUNNER_TEMP/visitors.enc.json"
+      - name: Publish to the stats branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          f="$RUNNER_TEMP/visitors.enc.json"
+          [ -f "$f" ] || { echo "no stats file (secrets not set yet)"; exit 0; }
+          d="$RUNNER_TEMP/statsrepo"; mkdir -p "$d"; cd "$d"
+          git init -q -b stats
+          cp "$f" visitors.enc.json
+          printf 'Encrypted visitor statistics for the Management page. Written by .github/workflows/visitors.yml; history is not kept.\n' > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Visitor stats $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" stats
