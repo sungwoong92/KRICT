@@ -364,7 +364,8 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 .cvs{{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px}}
 @media(max-width:620px){{.cvs{{grid-template-columns:1fr}}}}
 .cvs h3{{font-size:16px;margin-bottom:6px}}.cvs ul{{list-style:none;padding:0;margin:0;font-size:15px}}
-.cvs li{{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:5px 0}}.cvs li span{{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums;padding-top:1px}}
+.cvs li{{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:5px 0}}.cvs li a{{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}}.cvs li a:hover{{color:var(--v);text-decoration-color:currentColor}}
+.cvs li span{{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums;padding-top:1px}}
 .m .av{{width:64px;font-size:22px;border-radius:12px;margin-bottom:14px}}
 .m h3{{margin-bottom:2px}}
 .m .r{{color:var(--v);font-weight:600;font-size:14px}}
@@ -380,16 +381,16 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Principal Investigator</p>
 <h2 style="font-size:clamp(24px,2.4vw,32px)"><span class="nw">Sungwoong Park,</span> <span class="nw">Ph.D.</span></h2>
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
-<p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
+<p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a B.S. and M.S. in polymer engineering at Chonnam National University, a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · <span class="nw">Office +82-42-860-7365</span></p>
 <p style="margin-top:8px"><a href="https://scholar.google.com/citations?user=kG1duhsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a> · <a href="https://orcid.org/0000-0002-5958-4050" target="_blank" rel="noopener">ORCID ↗</a></p>
 <div class="cvs"><div><h3>Experience</h3><ul>
-<li><span>2024–</span>Senior Researcher, KRICT</li>
-<li><span>2023–24</span>Senior Researcher, POSCO-RIST</li>
-<li><span>2022–23</span>Staff Engineer, Samsung Electronics Semiconductor R&amp;D Center</li>
-<li><span>2021</span>Postdoc, Seoul National University (SNU)</li>
-<li><span>2018–19</span>Research Intern, KIST</li>
-</ul></div><div><h3>Education</h3><ul><li><span>2021</span>Ph.D., Seoul National University</li></ul></div></div>
+<li><span>2024–</span><div>Senior Researcher, <a href="https://www.krict.re.kr/eng/sub02_02_02.do" target="_blank" rel="noopener">KRICT Thin Film Materials Research Center</a></div></li>
+<li><span>2023–24</span><div>Senior Researcher, <a href="https://www.rist.re.kr" target="_blank" rel="noopener">POSCO-RIST</a></div></li>
+<li><span>2022–23</span><div>Staff Engineer, <a href="https://semiconductor.samsung.com" target="_blank" rel="noopener">Samsung Electronics Semiconductor R&amp;D Center</a></div></li>
+<li><span>2021</span><div>Postdoc, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University (Prof. Byung Hee Hong)</a></div></li>
+<li><span>2018–19</span><div>Research Intern, <a href="https://www.kist.re.kr" target="_blank" rel="noopener">KIST</a></div></li>
+</ul></div><div><h3>Education</h3><ul><li><span>2021</span><div>Ph.D., Physical Chemistry, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University</a></div></li><li><span>2018</span><div>M.S. &amp; B.S., Polymer Engineering, <a href="https://pf.jnu.ac.kr/pf/7800/subview.do" target="_blank" rel="noopener">Chonnam National University (Prof. Jong-Jin Park)</a></div></li></ul></div></div>
 <div class="ri"><h3>Research interests</h3><ol>{''.join(f'<li>{x}</li>' for x in INTERESTS)}</ol></div>
 </div>
 </div>
