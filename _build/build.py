@@ -328,7 +328,7 @@ MEMBERS = [
  ('Seongyeon Oh','M.S. student','Micro- and nanostructures','Dept. of MSE, Korea University · co-advisor Prof. Yun Chan Kang','syeon43@krict.re.kr'),
  ('Seong Won Baek','M.S. student','ALD and film densification','Dept. of MSE, UNIST · advisor Prof. Soo Hyun Kim, co-advisor Dr. Ki-Seok An','rlend0308@unist.ac.kr'),
 ]
-PHOTO={'Chan-Jin Kim':'chan-jin-kim.jpg','Seunghoon Lee':'seunghoon-lee.jpg','Seongyeon Oh':'seongyeon-oh.jpg','Chaehyeon Park':'chaehyeon-park.jpg','Seong Won Baek':'seong-won-baek.jpg'}
+PHOTO={'Chan-Jin Kim':'chan-jin-kim.jpg','Seunghoon Lee':'seunghoon-lee.jpg','Seongyeon Oh':'seongyeon-oh.jpg','Chaehyeon Park':'chaehyeon-park.jpg','Seong Won Baek':'seong-won-baek.jpg','Chaeyeong Ryu':'chaeyeong-ryu.jpg'}
 def initials(n): return ''.join(w[0] for w in n.replace('-',' ').split()[:2])
 team = f'''<style>
 .pi{{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}}
