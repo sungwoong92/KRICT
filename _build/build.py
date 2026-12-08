@@ -236,7 +236,7 @@ OPFIG={
  'erase':fig('research/mapping.png','Photo-mapping response of a laser-patterned SnSe sensor array','Laser-erased SnSe arrays read out as a strain photo-map.'),
  'write':fig('research/mos2-tem.png','Cross-sectional TEM of few-layer MoS2 written on SiO2 by laser thermolysis','Few-layer MoS₂ written on SiO₂ by laser thermolysis (TEM).'),
  'sculpt':fig('research/wrinkled.png','Laser-crumpled MoS2 film on a flexible substrate','Photothermally crumpled MoS₂ — stretchable in every direction.'),
- 'weld':fig('research/filler-network.png','Rendering of welded filler networks carrying heat in plane and through plane','Welded filler networks carry heat in plane and through plane.'),
+ 'weld':fig('research/composites-1.png','Rendering of welded filler networks carrying heat out of a chip package','Welded filler networks route heat out of the package.'),
 }
 research = f'''<style>
 .hub{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:36px 0;border-top:1px solid var(--line)}}
@@ -274,6 +274,10 @@ research = f'''<style>
 .pj td:first-child{{font-weight:700;white-space:nowrap}}.pj td:last-child{{white-space:nowrap;color:var(--mute)}}
 .pj .pg{{display:block;font-size:13px;color:var(--mute);margin-top:2px}}
 .wide{{margin:28px 0 0}}.wide img{{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}}figcaption{{font-size:14px;color:var(--mute);margin-top:10px}}
+.ops5{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}}
+.op5{{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 20px;scroll-margin-top:90px}}
+.op5 svg{{width:64px;height:54px;display:block;margin-bottom:14px}}.op5 h3{{font-size:20px;margin-bottom:8px}}.op5 p{{font-size:14.5px;color:var(--mute);margin:0}}
+@media(max-width:1000px){{.ops5{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}@media(max-width:640px){{.ops5{{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}.op5{{padding:16px 14px}}}}
 .op figure{{margin:14px 0 0}}.op figure img{{width:100%;max-width:420px;border-radius:10px;display:block}}
 </style>
 <section class="ph"><div class="wrap">
@@ -292,7 +296,7 @@ research = f'''<style>
 <section class="band panel"><div class="wrap">
 <h2>Five operations</h2>
 <p class="mute" style="margin-top:10px;max-width:70ch">The verbs we use to plan a process. Each hub picks the ones it needs.</p>
-{''.join(f'<div class="op" id="{k}">{verb_icon(k)}<div><h3>{n}</h3><p>{d}</p></div><div><p class="k">Representative work</p><ul>{"".join(f"<li>{x}</li>" for x in ex)}</ul>{OPFIG.get(k,"")}</div></div>' for k,n,d,ex in VERBS)}
+<div class="ops5">{''.join(f'<div class="op5" id="{k}">{verb_icon(k)}<h3>{n}</h3><p>{SHORT[k]}</p></div>' for k,n,d,ex in VERBS)}</div>
 </div></section>
 
 <section class="band"><div class="wrap">
