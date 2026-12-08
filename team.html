@@ -50,6 +50,13 @@
 .m{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
 .m img.av{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:14px;display:block}
 img.av{width:100%;height:auto;object-fit:cover;display:block}
+.pirow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3vw,44px);margin-top:44px;padding-top:32px;border-top:1px solid var(--line);align-items:start}
+.pirow h3{font-size:16px;margin-bottom:8px}.pirow ul{list-style:none;padding:0;margin:0;font-size:15px}
+.pirow li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:5px 0}.pirow li span{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums;padding-top:1px}
+.pirow li a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.pirow li a:hover{color:var(--v);text-decoration-color:currentColor}
+.pirow .ri{margin-top:0}.pirow .ri li{display:list-item;padding:0}
+@media(max-width:980px){.pirow{grid-template-columns:repeat(2,minmax(0,1fr))}.pirow .ri{grid-column:1/-1}}
+@media(max-width:620px){.pirow{grid-template-columns:1fr;margin-top:28px}}
 .cvs{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:22px}
 @media(max-width:620px){.cvs{grid-template-columns:1fr}}
 .cvs h3{font-size:16px;margin-bottom:6px}.cvs ul{list-style:none;padding:0;margin:0;font-size:15px}
@@ -73,16 +80,16 @@ img.av{width:100%;height:auto;object-fit:cover;display:block}
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park studies how heat and matter diffuse through thin films and composites, and how to steer that diffusion with lasers, plasma and low-temperature deposition. After a B.S. and M.S. in polymer engineering at Chonnam National University, a Ph.D. in physical chemistry at Seoul National University and laser and thermal process development at Samsung Electronics, he joined KRICT in 2024 and founded MMPL.</p>
 <p style="margin-top:16px"><a href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a> · <span class="nw">Office +82-42-860-7365</span></p>
 <p style="margin-top:8px"><a href="https://scholar.google.com/citations?user=kG1duhsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a> · <a href="https://orcid.org/0000-0002-5958-4050" target="_blank" rel="noopener">ORCID ↗</a></p>
-<div class="cvs"><div><h3>Experience</h3><ul>
+
+</div>
+</div>
+<div class="pirow"><div><h3>Experience</h3><ul>
 <li><span>2024–</span><div>Senior Researcher, <a href="https://www.krict.re.kr/eng/sub02_02_02.do" target="_blank" rel="noopener">KRICT Thin Film Materials Research Center</a></div></li>
 <li><span>2023–24</span><div>Senior Researcher, <a href="https://www.rist.re.kr" target="_blank" rel="noopener">POSCO-RIST</a></div></li>
 <li><span>2022–23</span><div>Staff Engineer, <a href="https://semiconductor.samsung.com" target="_blank" rel="noopener">Samsung Electronics Semiconductor R&amp;D Center</a></div></li>
 <li><span>2021</span><div>Postdoc, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University</a></div></li>
 <li><span>2018–19</span><div>Research Intern, <a href="http://jb.kist.re.kr" target="_blank" rel="noopener">KIST Jeonbuk Institute of Advanced Composite Materials</a></div></li>
-</ul></div><div><h3>Education</h3><ul><li><span>2021</span><div>Ph.D., Physical Chemistry, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University</a></div></li><li><span>2018</span><div>M.S. &amp; B.S., Polymer Engineering, <a href="https://pf.jnu.ac.kr/pf/7800/subview.do" target="_blank" rel="noopener">Chonnam National University</a></div></li></ul></div></div>
-<div class="ri"><h3>Research interests</h3><ol><li>Interface and density control through deposition and plasma processing</li><li>Anisotropic transport design in composite structures</li><li>Diffusion-kinetics control via laser and thermal processing</li></ol></div>
-</div>
-</div>
+</ul></div><div><h3>Education</h3><ul><li><span>2021</span><div>Ph.D., Physical Chemistry, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University</a></div></li><li><span>2018</span><div>M.S. &amp; B.S., Polymer Engineering, <a href="https://pf.jnu.ac.kr/pf/7800/subview.do" target="_blank" rel="noopener">Chonnam National University</a></div></li></ul></div><div class="ri"><h3>Research interests</h3><ol><li>Interface and density control through deposition and plasma processing</li><li>Anisotropic transport design in composite structures</li><li>Diffusion-kinetics control via laser and thermal processing</li></ol></div></div>
 </div></section>
 <section class="band panel"><div class="wrap">
 <h2>Members</h2>
