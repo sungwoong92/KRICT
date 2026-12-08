@@ -577,7 +577,7 @@ join = f'''<style>
 <section><h2>전형 일정</h2><ul><li>서류 접수 전 개별 상담 필수</li><li>봄학기 입학: 전년도 7월 면접 (예정)</li><li>가을학기 입학: 당해년도 1월 면접 (예정)</li></ul></section>
 </div>
 <div class="contact">
-<div><h2>문의</h2><p style="margin-top:12px">궁금한 사항은 이메일로 자유롭게 상담 문의해 주세요.</p><p style="margin-top:20px"><a class="btn" href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a></p><p class="mute" style="margin-top:14px;font-size:14px">International applicants are welcome to write in English.</p></div>
+<div><h2>문의</h2><p style="margin-top:12px">궁금한 사항은 이메일로 자유롭게 상담 문의해 주세요.</p><p style="margin-top:20px"><a class="btn" href="mailto:swpark@krict.re.kr">swpark@krict.re.kr</a></p></div>
 <div><p><strong>박성웅 박사 (<span class="nw">Sungwoong Park, Ph.D.</span>)</strong></p><p class="mute" style="margin-top:6px">한국화학연구원 박막재료연구센터<br>N1동 312호<br>대전광역시 유성구 가정로 141 (34114)<br>Tel. 042-860-7365</p></div>
 </div>
 </div></section>'''
