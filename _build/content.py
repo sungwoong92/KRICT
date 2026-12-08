@@ -44,16 +44,16 @@ TALKS = [
 
 # three research hubs (from the deck's hub slides; staffing details left out)
 HUBS = [
- ('packaging', 'Advanced packaging materials', 'Multi-dimensional composites for extreme environments',
-  'Packaging for extreme environments needs precise control of heat and stress together. We process low-dimensional carbon and ceramic fillers into multi-dimensional composites with anisotropic structure — joining them into continuous, aligned networks with local heat input (laser nano-welding, structuring and redeposition) — so heat is routed from hot zones to cold zones and the thermo-mechanical mismatch of thermal cycling is managed.',
+ ('thermal', 'Thermal management materials', 'Composites that carry heat out of chips and packages',
+  'Heat and thermal stress decide how long a chip package lasts. We build carbon and ceramic fillers into polymer composites whose particles are aligned and joined into continuous networks by local laser heating, so heat leaves hot spots along chosen paths while the material stays electrically insulating and survives thermal cycling.',
   ['CNT–ceramic polymer composites for heat transfer and insulation — Compos. Part B (submitted)', 'Laser nano-welded 3D thermal networks (in preparation)', 'Laser-structured graphite films for 3D thermal conductivity (in preparation)'],
-  'research/heat-transfer.jpg', 'Rendering of heat moving from a hot zone to a cold zone through an aligned filler network'),
- ('noneq', 'Non-equilibrium physical chemistry', 'Laser-enabled synthesis of thin films',
-  'We synthesize thin films with lasers from solution-based and dry-processed precursors — 2D materials, dielectric layers and emerging semiconductors. The focus is the mechanism: laser-induced photothermal and pyrolytic reactions, combined with ALD, CVD and atomic layer annealing, that reach dense, crystalline and uniform functional films at wafer scale within a very low thermal budget.',
+  'research/composites-1.png', 'Aligned, welded filler networks spreading heat from a chip package'),
+ ('thinfilm', 'Thin-film materials', 'Dense, crystalline films at low temperature',
+  'We make 2D semiconductors, oxides and dielectric layers from solution-coated or vapor-deposited precursors and finish them with short laser or plasma pulses and atomic layer annealing. By studying the photothermal and pyrolytic reactions behind each step, we reach dense, crystalline and uniform films at wafer scale with a small thermal budget.',
   ['Laser-induced photothermal conversion to hemispherical MoS₂ — Adv. Sci. 2025', 'Layer-selective synthesis of MoS₂ and WS₂ in ambient air — ACS Nano 2020', 'Phase-selective rutile TiO₂ by laser seeding and ALD (in preparation)'],
-  'research/noneq-1.png', 'Simulated energy distribution in a Au/SnSe/PI thin-film stack under irradiation'),
- ('devices', 'Devices', 'From film properties to device performance',
-  'We design and fabricate transistors and diodes on the films we make, and link thin-film properties — crystallinity, density, interfaces and strain — to device performance for next-generation electronics, including ultra-wide-bandgap channels such as Ga₂O₃, high-k dielectrics and moisture-barrier encapsulation.',
+  'research/nano-structure.png', 'Hemispherical MoS2 grown on SiO2 by laser conversion: AFM and SEM images'),
+ ('devices', 'Devices', 'From film quality to device performance',
+  'We build transistors, diodes and encapsulation layers on our own films and trace how crystallinity, density, interfaces and strain set their performance — from stretchable 2D transistor arrays to wide-bandgap Ga₂O₃ channels and moisture barriers for microdisplays.',
   ['Photothermally crumpled MoS₂ transistor arrays, omnidirectionally stretchable — Small Methods 2022', 'Densification by atomic layer annealing for flexible devices (in preparation)', 'Ga₂O₃ thin films for extreme environments (ongoing project)'],
   'research/devices-2.png', 'Transistor array of crumpled MoS2: on-current maps under omnidirectional strain'),
 ]

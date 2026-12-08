@@ -236,7 +236,7 @@ OPFIG={
  'erase':fig('research/mapping.png','Photo-mapping response of a laser-patterned SnSe sensor array','Laser-erased SnSe arrays read out as a strain photo-map.'),
  'write':fig('research/mos2-tem.png','Cross-sectional TEM of few-layer MoS2 written on SiO2 by laser thermolysis','Few-layer MoS₂ written on SiO₂ by laser thermolysis (TEM).'),
  'sculpt':fig('research/wrinkled.png','Laser-crumpled MoS2 film on a flexible substrate','Photothermally crumpled MoS₂ — stretchable in every direction.'),
- 'weld':fig('research/composites-1.png','Rendering of welded filler networks carrying heat out of a chip package','Welded filler networks route heat out of the package.'),
+ 'weld':fig('research/filler-network.png','Rendering of welded filler networks carrying heat in plane and through plane','Welded filler networks carry heat in plane and through plane.'),
 }
 research = f'''<style>
 .hub{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:36px 0;border-top:1px solid var(--line)}}
@@ -245,8 +245,10 @@ research = f'''<style>
 .hub h3{{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}}
 .hub .sub{{color:var(--mute);font-size:17px;margin-bottom:14px}}
 .hub ul{{margin:16px 0 0;padding-left:18px;font-size:15px;color:var(--mute)}}.hub li{{margin-bottom:4px}}
-.hub .hf img{{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#000;border:1px solid var(--line)}}
-.hub#devices .hf img{{object-fit:contain;background:#fff;padding:14px}}
+.hub .hf img{{width:100%;aspect-ratio:16/10;object-fit:contain;border-radius:14px;display:block;background:#fff;border:1px solid var(--line)}}
+.hub#devices .hf img{{padding:14px}}
+.hub#thinfilm .hf img{{background:#000}}
+.hub#thermal .hf img{{aspect-ratio:auto}}
 @media(max-width:820px){{.hub{{grid-template-columns:1fr}}.hub:nth-child(even) .hf{{order:0}}}}
 .ints{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}}
 .ints div{{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:500}}
@@ -276,14 +278,14 @@ research = f'''<style>
 </style>
 <section class="ph"><div class="wrap">
 <h1>Research</h1>
-<p>{TAGLINE}. {PLATFORM} Most of the materials we make cannot be reached by slow heating in a furnace, so we deliver energy in short, local bursts — with lasers and plasma — and build the layers they act on at low temperature with ALD, CVD and coating.</p>
+<p>We design thin-film and composite materials that move heat and charge where they are needed. Many of them cannot be made by slow heating in a furnace, so we deliver energy in short, local bursts with lasers and plasma, and build the layers they act on at low temperature with ALD, CVD and coating. The work runs in three hubs: thermal management materials, thin-film materials and devices.</p>
 <div class="ints">{''.join(f'<div><b>0{i+1}</b>{x}</div>' for i,x in enumerate(INTERESTS))}</div>
 {fig('research/process-mix-match.png','Process Mix and Match: erasing, writing/converting, structuring and seeding joined in one processing platform','Process Mix &amp; Match — replacing discrete processing steps with one unified processing platform.','wide')}
 </div></section>
 
 <section class="band" id="hubs"><div class="wrap">
 <h2>Three research hubs</h2>
-<p class="mute" style="margin-top:10px;max-width:70ch">The applications branch out, but each hub stands on one material foundation — and the same processes move between them.</p>
+<p class="mute" style="margin-top:10px;max-width:70ch">Each hub has its own goal, but all three share the same materials and the same low-temperature processes.</p>
 <div>{''.join(f'<article class="hub" id="{k}"><div><p class="n">Hub {i+1}</p><h3>{t}</h3><p class="sub">{st}</p><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in ex)}</ul></div><figure class="hf" style="margin:0"><img src="assets/img/{im}" alt="{alt}" loading="lazy"></figure></article>' for i,(k,t,st,d,ex,im,alt) in enumerate(HUBS))}</div>
 </div></section>
 
