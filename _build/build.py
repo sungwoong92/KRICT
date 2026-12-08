@@ -332,7 +332,7 @@ MEMBERS = [
  ('Chaehyeon Park','Post-master’s researcher','Filler welding and thermal management','M.S., Chonnam National University · previously KIMS','ch19@krict.re.kr'),
  ('Seunghoon Lee','M.S. student','Laser etching and sensors','Dept. of MSE, Korea University · co-advisor Prof. Yun Chan Kang','shlee@krict.re.kr'),
  ('Seongyeon Oh','M.S. student','Micro- and nanostructures','Dept. of MSE, Korea University · co-advisor Prof. Yun Chan Kang','syeon43@krict.re.kr'),
- ('Seong Won Baek','M.S. student','ALD and film densification','Dept. of MSE, UNIST · advisor Prof. Soo Hyun Kim, co-advisor Dr. Ki-Seok An','rlend0308@unist.ac.kr'),
+ ('Seong Won Baek','M.S. student','ALD and film densification','Dept. of MSE, UNIST · advisor Prof. Soo Hyun Kim, co-advisor Dr. Ki-Seok An','swbaek@krict.re.kr'),
 ]
 PHOTO={'Chan-Jin Kim':'chan-jin-kim.jpg','Seunghoon Lee':'seunghoon-lee.jpg','Seongyeon Oh':'seongyeon-oh.jpg','Chaehyeon Park':'chaehyeon-park.jpg','Seong Won Baek':'seong-won-baek.jpg','Chaeyeong Ryu':'chaeyeong-ryu.jpg'}
 def initials(n): return ''.join(w[0] for w in n.replace('-',' ').split()[:2])
