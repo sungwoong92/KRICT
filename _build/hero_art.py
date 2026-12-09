@@ -84,6 +84,25 @@ def build():
 <clipPath id="cTop"><polygon points="{pts((0, 0, H), (LX, 0, H), (LX, CY, H), (CX, CY, H), (CX, LY, H), (0, LY, H))}"/></clipPath>
 <clipPath id="cCard"><rect width="{W}" height="{Hh}" rx="22"/></clipPath>
 </defs>''')
+    o.append('''<style>
+.hb{animation:hbP 1.6s ease-in-out infinite}
+@keyframes hbP{0%,100%{opacity:.62}6%{opacity:1}22%{opacity:.82}}
+.hs{transform-box:fill-box;transform-origin:center;animation:hsP 1.6s ease-in-out infinite}
+@keyframes hsP{0%,100%{transform:scale(.86);opacity:.85}6%{transform:scale(1.22);opacity:1}30%{transform:scale(.98)}}
+.hh{animation:hhP 1.6s ease-in-out infinite}
+@keyframes hhP{0%,100%{opacity:.72}10%{opacity:1}45%{opacity:.86}}
+.hi{animation:hiP 2.4s linear infinite}
+@keyframes hiP{to{stroke-dashoffset:-24}}
+.hp{animation:hpP 1.6s cubic-bezier(.5,0,.9,.6) infinite;opacity:0}
+@keyframes hpP{0%{transform:translateY(0);opacity:0}12%{opacity:.95}100%{transform:translateY(var(--dy));opacity:.9}}
+.hx{animation:hxP 2.2s ease-out infinite;opacity:0}
+@keyframes hxP{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}100%{transform:translate(var(--x),var(--y));opacity:0}}
+.hf{stroke-dasharray:7 11;animation:hfP 1.1s linear infinite}
+@keyframes hfP{to{stroke-dashoffset:-36}}
+.hd{animation:hdP 5s linear infinite;opacity:0}
+@keyframes hdP{0%{opacity:0}4%{opacity:var(--o)}82%{opacity:var(--o)}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hb,.hs,.hh,.hi,.hp,.hx,.hf,.hd{animation:none!important;opacity:1!important}.hp,.hx{opacity:0!important}}
+</style>''')
     o.append('<g clip-path="url(#cCard)">')
     o.append(f'<rect width="{W}" height="{Hh}" fill="url(#gBg)"/><rect width="{W}" height="{Hh}" fill="url(#pDots)"/><rect width="{W}" height="{Hh}" fill="url(#gHalo)"/>')
 
@@ -98,11 +117,11 @@ def build():
     o += side_x(CX, CY, LY, .06)
     o += side_y(CY, CX, LX, .26)
     for cid in ('cCutX', 'cCutY'):
-        o.append(f'<g clip-path="url(#{cid})"><rect x="0" y="0" width="{W}" height="{Hh}" fill="url(#gHeat)" style="mix-blend-mode:screen"/></g>')
+        o.append(f'<g clip-path="url(#{cid})" class="hh"><rect x="0" y="0" width="{W}" height="{Hh}" fill="url(#gHeat)" style="mix-blend-mode:screen"/></g>')
     # isotherms on the cut faces (wide and shallow: heat stays in the film above the interlayer)
     for a, b, op in [(26, 12, .9), (52, 17, .65), (88, 26, .45), (130, 44, .28)]:
-        o.append(f'<polyline points="{arc_x(CX, a, b)}" fill="none" stroke="#fff3d6" stroke-opacity="{op}" stroke-width="1.1" stroke-dasharray="3 3" clip-path="url(#cCutX)"/>')
-        o.append(f'<polyline points="{arc_y(CY, a, b)}" fill="none" stroke="#fff3d6" stroke-opacity="{op}" stroke-width="1.1" stroke-dasharray="3 3" clip-path="url(#cCutY)"/>')
+        o.append(f'<polyline points="{arc_x(CX, a, b)}" fill="none" stroke="#fff3d6" stroke-opacity="{op}" stroke-width="1.1" stroke-dasharray="3 3" clip-path="url(#cCutX)" class="hi"/>')
+        o.append(f'<polyline points="{arc_y(CY, a, b)}" fill="none" stroke="#fff3d6" stroke-opacity="{op}" stroke-width="1.1" stroke-dasharray="3 3" clip-path="url(#cCutY)" class="hi"/>')
     # layer edge highlights on the cut faces
     for _, z0, z1, _f in LAY:
         o.append(f'<polyline points="{pts((CX, LY, z1), (CX, CY, z1), (LX, CY, z1))}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8"/>')
@@ -120,9 +139,10 @@ def build():
     g.append(poly(pts((14, y - 11, H), (CX, y - 11, H), (CX, y + 11, H), (14, y + 11, H)), fill='url(#gTrack)'))
     g.append(poly(pts((14, y - 11, H), (CX, y - 11, H), (CX, y + 11, H), (14, y + 11, H)), fill='url(#pHex)'))
     # small written domes along the current track
-    for x in range(30, CX - 20, 22):
+    xs = list(range(30, CX - 20, 22))
+    for i, x in enumerate(xs):
         dx, dy, rx, ry = ellipse_top(x, y, 5.2)
-        g.append(f'<ellipse cx="{dx:.1f}" cy="{dy - 2:.1f}" rx="{rx:.1f}" ry="{ry + 1.5:.1f}" fill="#ffe2b0" fill-opacity="{0.25 + 0.6 * x / CX:.2f}"/>')
+        g.append(f'<ellipse class="hd" style="--o:{0.25 + 0.6 * x / CX:.2f};animation-delay:{i * 0.42:.2f}s" cx="{dx:.1f}" cy="{dy - 2:.1f}" rx="{rx:.1f}" ry="{ry + 1.5:.1f}" fill="#ffe2b0"/>')
     # specular sheen across the film
     g.append(poly(pts((0, 150, H), (LX, 150, H), (LX, 190, H), (0, 190, H)), fill='#fff', opacity='.05'))
     g.append('</g>')
@@ -132,8 +152,11 @@ def build():
 
     # beam
     bw_top, top_y = 70, 14
-    o.append(f'<polygon points="{sx - bw_top:.1f},{top_y} {sx + bw_top:.1f},{top_y} {sx + 3:.1f},{sy:.1f} {sx - 3:.1f},{sy:.1f}" fill="url(#gBeam)"/>')
-    o.append(f'<polygon points="{sx - 16:.1f},{top_y} {sx + 16:.1f},{top_y} {sx + 1:.1f},{sy:.1f} {sx - 1:.1f},{sy:.1f}" fill="url(#gCore)" filter="url(#fBlur2)"/>')
+    o.append(f'<polygon points="{sx - bw_top:.1f},{top_y} {sx + bw_top:.1f},{top_y} {sx + 3:.1f},{sy:.1f} {sx - 3:.1f},{sy:.1f}" fill="url(#gBeam)" class="hb"/>')
+    o.append(f'<polygon points="{sx - 16:.1f},{top_y} {sx + 16:.1f},{top_y} {sx + 1:.1f},{sy:.1f} {sx - 1:.1f},{sy:.1f}" fill="url(#gCore)" filter="url(#fBlur2)" class="hb"/>')
+    # travelling pulse packets down the beam
+    for i in range(3):
+        o.append(f'<ellipse class="hp" style="--dy:{sy - top_y - 30:.1f}px;animation-delay:{-i * 0.53:.2f}s" cx="{sx:.1f}" cy="{top_y + 24}" rx="14" ry="3.2" fill="#fff" filter="url(#fBlur2)"/>')
     # pulse train marks on the beam
     for i, yy in enumerate((70, 108, 146)):
         wdt = bw_top * (1 - (yy - top_y) / (sy - top_y))
@@ -142,17 +165,17 @@ def build():
     # plume
     o.append(f'<ellipse cx="{sx + 46:.1f}" cy="{sy - 62:.1f}" rx="92" ry="74" fill="url(#gPlume)"/>')
     for k, (dx1, dy1, dx2, dy2, op) in enumerate([(30, -40, 96, -88, .55), (46, -26, 130, -58, .38), (12, -52, 54, -118, .3)]):
-        o.append(f'<path d="M{sx + 4:.1f},{sy - 4:.1f} C{sx + dx1:.1f},{sy + dy1:.1f} {sx + dx2 - 30:.1f},{sy + dy2 + 20:.1f} {sx + dx2:.1f},{sy + dy2:.1f}" fill="none" stroke="#ffcf9a" stroke-opacity="{op}" stroke-width="{2.4 - .5 * k:.1f}" stroke-linecap="round"/>')
+        o.append(f'<path d="M{sx + 4:.1f},{sy - 4:.1f} C{sx + dx1:.1f},{sy + dy1:.1f} {sx + dx2 - 30:.1f},{sy + dy2 + 20:.1f} {sx + dx2:.1f},{sy + dy2:.1f}" fill="none" stroke="#ffcf9a" stroke-opacity="{op}" stroke-width="{2.4 - .5 * k:.1f}" stroke-linecap="round" class="hf"/>')
     import random
     random.seed(7)
     for _ in range(26):
         a = random.uniform(-1.9, -0.25); r = random.uniform(18, 120)
         px, py = sx + r * math.cos(a) * 1.15, sy + r * math.sin(a)
-        o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{random.uniform(.7, 2.1):.1f}" fill="{random.choice(["#ffd9a8", "#c9bcff", "#ffffff"])}" fill-opacity="{random.uniform(.35, .9):.2f}"/>')
+        o.append(f'<circle class="hx" style="--x:{px - sx:.1f}px;--y:{py - sy:.1f}px;animation-delay:{-random.uniform(0, 2.2):.2f}s" cx="{sx:.1f}" cy="{sy - 2:.1f}" r="{random.uniform(.7, 2.1):.1f}" fill="{random.choice(["#ffd9a8", "#c9bcff", "#ffffff"])}"/>')
     # hot spot
     ex, ey, rx, ry = ellipse_top(CX, CY, 30)
-    o.append(f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#gSpot)"/>')
-    o.append(f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="7" ry="3.6" fill="#fff" filter="url(#fGlow)"/>')
+    o.append(f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="url(#gSpot)" class="hs"/>')
+    o.append(f'<ellipse cx="{ex:.1f}" cy="{ey:.1f}" rx="7" ry="3.6" fill="#fff" filter="url(#fGlow)" class="hs"/>')
 
     # annotations (monospace, thin leaders)
     mono = 'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="16" letter-spacing=".01em"'
