@@ -397,7 +397,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <div class="pirow"><div><h3>Experience</h3><ul>
 <li><span>2024–</span><div>Senior Researcher, <a href="https://www.krict.re.kr/eng/sub02_02_02.do" target="_blank" rel="noopener">KRICT Thin Film Materials Research Center</a></div></li>
 <li><span>2023–24</span><div>Senior Researcher, <a href="https://www.rist.re.kr" target="_blank" rel="noopener">POSCO-RIST</a></div></li>
-<li><span>2023</span><div>Postdoc, <a href="https://www.skku.edu" target="_blank" rel="noopener">Sungkyunkwan University</a></div></li>
+<li><span>2023</span><div>Postdoc, <a href="https://pbrc.skku.edu/" target="_blank" rel="noopener">Sungkyunkwan University</a></div></li>
 <li><span>2022–23</span><div>Staff Engineer, <a href="https://semiconductor.samsung.com" target="_blank" rel="noopener">Samsung Electronics Semiconductor R&amp;D Center</a></div></li>
 <li><span>2021</span><div>Postdoc, <a href="http://graphene.re.kr" target="_blank" rel="noopener">Seoul National University</a></div></li>
 <li><span>2018–19</span><div>Research Intern, <a href="http://jb.kist.re.kr" target="_blank" rel="noopener">KIST Jeonbuk Institute of Advanced Composite Materials</a></div></li>
