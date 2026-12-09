@@ -509,7 +509,7 @@ YEARS = [
   ('','초청 강연','KIST 전북분원 초청세미나 — 레이저 공정을 활용한 복합소재 구조제어 기술 발표',['kist-jeonbuk.jpg']),
   ('','초청 강연','경기대학교 초청세미나 — 학부생 대상 저온 박막 공정 기술 발표',['kyonggi-lecture.jpg']),
   ('','초청 세미나','2차원 소재 분야 전문가 초청 세미나 — 문지윤 교수님 (동국대)',['seminar-2d.jpg']),
-  ('','학회','NST–NIMS Joint Workshop in Tsukuba',['nims-talk.jpg','nims-1.jpg','nims-2.jpg']),
+  ('','초청 강연','NST–NIMS Joint Workshop 초청 강연 — 일본 쓰쿠바 NIMS',['nims-talk.jpg','nims-1.jpg','nims-2.jpg']),
   ('','연구실 생활','그룹 식사 — 승훈, 성연, 준호',['group-meal.jpg']),
   ('','공동연구','RIST 본원 방문 — 송한덕 수석님 (RIST)',['rist-visit.jpg']),
   ('','공동연구','포항 그래핀스퀘어 공장 방문 및 공동연구 협의 — 홍병희 교수님 (서울대) & 채현',['graphene-square.jpg']),
