@@ -338,8 +338,8 @@ MEMBERS = [
 PHOTO={'Chan-Jin Kim':'chan-jin-kim.jpg','Seunghoon Lee':'seunghoon-lee.jpg','Seongyeon Oh':'seongyeon-oh.jpg','Chaehyeon Park':'chaehyeon-park.jpg','Seong Won Baek':'seong-won-baek.jpg','Chaeyeong Ryu':'chaeyeong-ryu.jpg'}
 def initials(n): return ''.join(w[0] for w in n.replace('-',' ').split()[:2])
 team = f'''<style>
-.pi{{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}}
-.pip{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;background:var(--panel)}}
+.pi{{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:start}}
+.pip{{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:20px;display:block;background:var(--panel)}}
 .ri{{margin-top:24px;padding:20px 22px;background:var(--panel);border-radius:14px}}.ri h3{{font-size:16px;margin-bottom:8px}}.ri ol{{margin:0;padding-left:20px}}.ri li{{margin:4px 0}}
 .cvg{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}}
 .cvg h3{{font-size:20px;margin-bottom:6px}}
