@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<script data-goatcounter="https://seoungwoong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -28,17 +29,24 @@
 <section class="ph"><div class="wrap"><h1>Management</h1><p>연구실 구성원 전용 · Members only</p></div></section>
 <section class="band"><div class="wrap">
 <form id="mgForm" class="mg-lock" autocomplete="off"><label for="mgPw">비밀번호</label><div class="mg-row"><input id="mgPw" type="password" required><button class="btn" type="submit">열기</button></div><p id="mgMsg" class="mute"></p></form>
+<div id="mgStats" class="mg-stats" hidden><div><b id="gcTotal">–</b><span>홈페이지 총 방문</span></div><div><b id="gcUniq">–</b><span>방문자 수</span></div><div><b id="gcMg">–</b><span>Management 열람</span></div><a href="https://seoungwoong.goatcounter.com" target="_blank" rel="noopener">자세히 보기 ↗</a><p id="gcNote" class="mute"></p></div>
 <div id="mgBody" hidden></div>
 </div></section>
-<style>.mg-lock{max-width:420px}.mg-lock label{font-weight:700;display:block;margin-bottom:6px}.mg-row{display:flex;gap:8px}.mg-row input{flex:1;min-height:44px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
+<style>.mg-lock{max-width:420px}.mg-lock label{font-weight:700;display:block;margin-bottom:6px}.mg-row{display:flex;gap:8px}.mg-stats{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:28px}.mg-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:130px}.mg-stats b{display:block;font-size:28px;line-height:1.1}.mg-stats span{font-size:13px;color:var(--mute)}.mg-stats>a{align-self:center;font-size:14px}.mg-stats p{flex-basis:100%;margin:0;font-size:13px}
+.mg-row input{flex:1;min-height:44px;font-size:16px;padding:6px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}</style>
 <script type="application/json" id="mgData">{"v": 1, "kdf": "PBKDF2-SHA256", "it": 250000, "salt": "eShynKjpjnLW+2TSrDgfGw==", "iv": "La4Vbe8fWG4NxROu", "ct": "48DPVNdZMr7LNlUGMGqptncGZHDBPyrP3AFbAqij3cQnmCuWGAyTeTsFd12urdPA+c4EVjFDmgff3n9O2/D/ooKSyPfhGygvxq+qMzonavMVX1//vyrnNBflBrBAVMnRY3BbAD0V+Zp+2BAtLGVM3GwdwbPz0GQFBCQqEVbObpzae/O8iFZ6097Xy2LLqKupYbAW91ctlsM3Tp+6tvsnvqr7kpdzQ97eCRnBPiD2MOTr6UiU1kj3CP7QhcA3WOb82SdMnxjBXQCV7Ei7mx8xFSeiuA+YG7S+rM6485EtTK2M3BFfFiUwtgmgmt8LumuohucHJXdz75ueM3+9ESnOoob1/ExbvCk40hMnzcA68X7fQHc8aXTbvCw="}</script>
 <script>
 (function(){const d=JSON.parse(document.getElementById('mgData').textContent||'{}'),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function stats(){const st=document.getElementById('mgStats');st.hidden=false;const fmt=n=>(n||'0').toString();
+ const get=async p=>{const r=await fetch('https://seoungwoong.goatcounter.com/counter/'+encodeURIComponent(p)+'.json',{cache:'no-store'});if(r.status===404)return {count:'0',count_unique:'0'};if(!r.ok)throw 0;return r.json()};
+ try{const t=await get('TOTAL');document.getElementById('gcTotal').textContent=fmt(t.count);document.getElementById('gcUniq').textContent=fmt(t.count_unique);
+  const m=await get('management-unlock');document.getElementById('gcMg').textContent=fmt(m.count)}
+ catch(_){document.getElementById('gcNote').textContent='방문 수를 불러오지 못했습니다. GoatCounter 설정에서 방문 수 공개(visitor counts)를 켜 주세요.'}}
 async function open(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct)))}
 document.getElementById('mgForm').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('mgMsg');m.textContent='확인 중…';
- try{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;try{window.goatcounter&&window.goatcounter.count({path:'management-unlock',title:'Management unlock',event:true})}catch(_){}}
+ try{const html=await open(document.getElementById('mgPw').value);const box=document.getElementById('mgBody');box.innerHTML=html;box.hidden=false;document.getElementById('mgForm').hidden=true;stats();try{window.goatcounter&&window.goatcounter.count({path:'management-unlock',title:'Management unlock',event:true})}catch(_){}}
  catch(_){m.textContent='비밀번호가 맞지 않습니다.'}});})();
 </script>
 </main>
