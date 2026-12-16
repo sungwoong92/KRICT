@@ -552,6 +552,10 @@ news = f"""<style>
 .yr{{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}}
 .yr:first-of-type{{border-top:0}}
 .yr h2{{font-size:clamp(34px,4vw,48px);margin-bottom:22px}}
+.lb{{position:fixed;inset:0;z-index:100;background:rgba(8,9,14,.92);display:flex;align-items:center;justify-content:center;padding:4vh 4vw}}.lb[hidden]{{display:none}}
+.lb img{{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}}
+.lb button{{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:28px;line-height:1;cursor:pointer}}.lb button:hover{{background:rgba(255,255,255,.25)}}
+.lbx{{top:16px;right:16px}}.lbp{{left:16px;top:50%;transform:translateY(-50%)}}.lbn{{right:16px;top:50%;transform:translateY(-50%)}}.lb button[hidden]{{display:none}}
 .ev{{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;align-items:start}}
 .ev article{{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid var(--line)}}
 .ev .pc>div:first-child{{display:grid;gap:2px;aspect-ratio:4/3}}
@@ -581,6 +585,15 @@ news = f"""<style>
 <section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식</p>
 <nav class="jump" aria-label="연도 바로가기" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">{''.join(f'<a class="btn ghost" href="#y{y}" style="min-height:40px">{y}</a>' for y,_ in YEARS)}</nav></div></section>
 <div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2><div class="ev">{"".join(news_item(*it) for it in items)}</div></section>' for y,items in YEARS)}</div>
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="사진 보기"><button class="lbx" aria-label="닫기">×</button><button class="lbp" aria-label="이전 사진">‹</button><img alt=""><button class="lbn" aria-label="다음 사진">›</button></div>
+<script>(()=>{{const lb=document.getElementById('lb'),im=lb.querySelector('img');let set=[],k=0;
+const show=()=>{{im.src=set[k].src;im.alt=set[k].alt;lb.querySelector('.lbp').hidden=lb.querySelector('.lbn').hidden=set.length<2}};
+document.querySelectorAll('.ev .pc img').forEach(el=>{{el.style.cursor='zoom-in';el.addEventListener('click',()=>{{set=[...el.closest('article').querySelectorAll('img')];k=set.indexOf(el);show();lb.hidden=false;document.body.style.overflow='hidden'}})}});
+const close=()=>{{lb.hidden=true;document.body.style.overflow=''}};
+lb.addEventListener('click',e=>{{if(e.target===lb||e.target.classList.contains('lbx'))close()}});
+lb.querySelector('.lbp').onclick=e=>{{e.stopPropagation();k=(k-1+set.length)%set.length;show()}};
+lb.querySelector('.lbn').onclick=e=>{{e.stopPropagation();k=(k+1)%set.length;show()}};
+addEventListener('keydown',e=>{{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.lbp').click();if(e.key==='ArrowRight')lb.querySelector('.lbn').click()}})}})()</script>
 """
 
 # ---------- JOIN ----------
