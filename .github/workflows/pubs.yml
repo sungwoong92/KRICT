@@ -1,10 +1,7 @@
-name: Sync publications (monthly)
+name: Sync publications (manual only)
+# Turned off 2026-12-16: the publication list follows Google Scholar and is kept by hand in _build/pubs.py.
 on:
-  schedule:
-    - cron: '17 21 1 * *'   # 2nd of each month 06:17 KST
   workflow_dispatch:
-  push:
-    paths: [_build/update_pubs.py, .github/workflows/pubs.yml, _build/pubs_exclude.txt]
 permissions:
   contents: write
 jobs:
