@@ -489,7 +489,7 @@ none.style.display=n?'none':'block'}});
 # ---------- NEWS ----------
 # Each year: newest first, in the order of the old site's LIFE / 2026 pages.
 # (date or '', tag, text, [photos])
-NELA_TEXT = ('<b>NELA 1.0을 개발했습니다.</b> NELA(Non-Equilibrium Laser Analyzer)는 MMPL의 레이저 소재 공정 플랫폼입니다. 물리 모델로 공정 조건을 먼저 계산하고, 연구실 실험 데이터와 문헌이 쌓일수록 예측을 보정해 나갑니다.')
+NELA_TEXT = ('<b>NELA 1.0을 개발했습니다.</b> 물리 모델로 공정 조건을 먼저 계산하고, 실험 데이터가 쌓일수록 예측을 보정하는 MMPL의 레이저 소재 공정 플랫폼입니다.')
 NELA_POINTS = [
  ('물리 기반 해석','빛의 흡수와 열의 확산을 계산해 소재와 적층에 맞는 공정 조건을 제시합니다.'),
  ('데이터로 보정','연구실 실험 결과가 쌓일수록 예측이 실측에 가까워집니다.'),
@@ -562,28 +562,25 @@ news = f"""<style>
 .ev time{{font-size:13px;color:var(--mute);margin-left:8px}}
 .ev p{{margin-top:8px;font-size:15px}}
 .ev .nt{{background:var(--panel);display:flex;align-items:flex-start}}
-.ev .feat{{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-color:var(--ink)}}
-.nhero{{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,#3a1220 0%,rgba(58,18,32,0) 55%),radial-gradient(90% 80% at 0% 100%,#141c33 0%,rgba(20,28,51,0) 60%),#0b0d12;color:#fff;display:flex;align-items:center;min-height:340px}}
-.nbeam{{position:absolute;left:-10%;right:-10%;top:58%;height:2px;background:linear-gradient(90deg,transparent,#ff3b4e 35%,#fff 50%,#ff3b4e 65%,transparent);box-shadow:0 0 18px 2px rgba(255,59,78,.55);transform:rotate(-8deg);opacity:.85;animation:nsweep 6s ease-in-out infinite}}
+.ev .feat{{display:block}}
+.nhero{{position:relative;overflow:hidden;aspect-ratio:4/3;background:radial-gradient(120% 90% at 85% 10%,#3a1220 0%,rgba(58,18,32,0) 55%),radial-gradient(90% 80% at 0% 100%,#141c33 0%,rgba(20,28,51,0) 60%),#0b0d12;color:#fff;display:flex;align-items:center}}
+.nbeam{{position:absolute;left:-10%;right:-10%;top:62%;height:2px;background:linear-gradient(90deg,transparent,#ff3b4e 35%,#fff 50%,#ff3b4e 65%,transparent);box-shadow:0 0 14px 2px rgba(255,59,78,.55);transform:rotate(-8deg);opacity:.85;animation:nsweep 6s ease-in-out infinite}}
 @keyframes nsweep{{0%,100%{{transform:translateX(-6%) rotate(-8deg)}}50%{{transform:translateX(6%) rotate(-8deg)}}}}
 @media(prefers-reduced-motion:reduce){{.nbeam{{animation:none}}}}
-.nin{{position:relative;padding:clamp(26px,4vw,48px)}}
-.nhero p{{margin:0}}.ev .nhero .nv{{font-size:clamp(46px,6vw,76px);font-weight:700;letter-spacing:-.02em;line-height:1}}.nv span{{font-weight:300;color:#ff5a6a}}
-.ev .nhero .nf{{margin-top:14px!important;font-size:clamp(16px,1.6vw,21px);color:#c9ccd4}}.nf i{{font-style:normal;color:#ff5a6a;font-weight:600}}
-.ev .nhero .nk{{margin-top:6px!important;font-size:15px;color:#8d93a1}}
-.ev .nhero .nt2{{margin-top:28px!important;font-size:clamp(17px,1.7vw,22px);font-style:italic;color:#fff}}
-.ev .nhero .nb{{margin-top:10px!important;font-size:12.5px;letter-spacing:.14em;color:#8d93a1}}
-.ev .feat .tx{{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}}.ev .feat p{{font-size:16px;line-height:1.7}}
-.npts{{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}}
-.npts li{{display:grid;gap:2px;padding-left:14px;border-left:3px solid #ff3b4e}}.npts b{{font-size:15px}}.npts span{{font-size:14.5px;color:var(--mute)}}
-@media(max-width:820px){{.ev .feat{{grid-template-columns:1fr}}.nhero{{min-height:260px}}}}
+.nin{{position:relative;padding:22px 24px}}
+.nhero p{{margin:0}}.ev .nhero .nv{{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1}}.nv span{{font-weight:300;color:#ff5a6a}}
+.ev .nhero .nf{{margin-top:10px;font-size:14px;color:#c9ccd4}}.nf i{{font-style:normal;color:#ff5a6a;font-weight:600}}
+.ev .nhero .nk{{display:none}}
+.ev .nhero .nt2{{margin-top:16px;font-size:15px;font-style:italic;color:#fff}}
+.ev .nhero .nb{{margin-top:8px;font-size:11px;letter-spacing:.14em;color:#8d93a1}}
+.npts{{display:none}}
 .pn{{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--panel)}}
 .pn h3{{font-size:16px;margin:0 0 8px}}
 .pn ul{{margin:0;padding-left:18px;display:grid;gap:6px}}.pn li{{font-size:15px}}.pn li i{{color:var(--mute)}}
 </style>
 <section class="ph"><div class="wrap"><h1>Life</h1><p>연구실 소식</p>
 <nav class="jump" aria-label="연도 바로가기" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">{''.join(f'<a class="btn ghost" href="#y{y}" style="min-height:40px">{y}</a>' for y,_ in YEARS)}</nav></div></section>
-<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2>' + (f'<div class="ev">{"".join(news_item(*it) for it in items if len(it)>4)}</div>' if any(len(it)>4 for it in items) else '') + f'<div class="ev" style="margin-top:22px">{"".join(news_item(*it) for it in items if len(it)<5)}</div></section>' for y,items in YEARS)}</div>
+<div class="wrap">{''.join(f'<section class="yr" id="y{y}"><h2>{y}</h2><div class="ev">{"".join(news_item(*it) for it in items)}</div></section>' for y,items in YEARS)}</div>
 """
 
 # ---------- JOIN ----------
