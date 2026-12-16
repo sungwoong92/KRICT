@@ -498,6 +498,7 @@ NELA_POINTS = [
 YEARS = [
  ('2026', [
   ('2026.12','개발',NELA_TEXT,['-'],'nela'),
+  ('','초청 세미나','K-GRC 공동 연구 기획을 위한 전문가 초청 세미나 — 배상훈 교수님 (Washington University in St. Louis), "Electro-Optic Co-Design for M3D AI Hardware"',['seminar-kgrc-bae.jpg']),
   ('','초청 강연','KIST 전북분원 초청세미나 — 레이저 공정을 활용한 복합소재 구조제어 기술 발표',['kist-jeonbuk.jpg']),
   ('','초청 강연','경기대학교 초청세미나 — 학부생 대상 저온 박막 공정 기술 발표',['kyonggi-lecture.jpg']),
   ('','초청 세미나','2차원 소재 분야 전문가 초청 세미나 — 문지윤 교수님 (동국대)',['seminar-2d.jpg']),
