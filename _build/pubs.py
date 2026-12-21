@@ -59,7 +59,7 @@ METRICS = {
  "Composition-controlled": ("16.7","Materials Science","6.9","Q1"),
  "Enhancing chiroptical": ("8.7","Materials Science","19.4","Q1"),
  "Index-tapered": ("7.8","Materials Science","22.4","Q1"),
- "Reconfigurable laser-architected": ("14.1","Materials Science","9.6","Q1"),
+ "Laser-architected shape-configurable": ("14.1","Materials Science","9.6","Q1"),
  "Lithography-free": ("6.0","Materials Science","30.4","Q2"),
  "Laser-induced photothermal": ("14.1","Materials Science","7","Q1"),
  "Growth of phase-pure": ("6.9","Materials Science, Coatings & Films","10.4","Q1"),
