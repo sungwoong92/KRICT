@@ -3,6 +3,9 @@ from pubs import INPREP, REVIEW, Y2026, Y2025, BEFORE, GROUP, METRICS
 from content import *
 import json as _json
 _H = pathlib.Path(__file__).resolve().parent
+import datetime as _dt
+_YEAR=_dt.date.today().year; _MONTH=_dt.date.today().strftime('%B %Y')
+def _pend(p): return int(re.findall(r'(\d{4})',p)[-1])
 LINKS = {k: re.sub(r'\.s\d+$','',v) for k,v in (_json.loads((_H/'pubs_links.json').read_text()) if (_H/'pubs_links.json').exists() else {}).items()}
 AUTO = _json.loads((_H/'pubs_auto.json').read_text()) if (_H/'pubs_auto.json').exists() else []
 def _norm(t):
@@ -318,11 +321,20 @@ research = f'''<style>
 
 <section class="band" id="projects"><div class="wrap">
 <h2>Ongoing projects</h2>
-<p class="mute" style="margin-top:10px">{len(PROJECTS)} projects as of December 2026.</p>
-<div class="scroll"><table class="pj stack"><thead><tr><th>Sponsor</th><th>Project</th><th>Period</th></tr></thead><tbody>
-{''.join(f'<tr><td>{s}</td><td>{t}<span class="pg">{g}</span></td><td>{p}</td></tr>' for s,g,t,p in PROJECTS)}
+<p class="mute" style="margin-top:10px" id="pjOnN">{sum(1 for x in PROJECTS if _pend(x[3])>=_YEAR)} projects as of {_MONTH}.</p>
+<div class="scroll"><table class="pj stack"><thead><tr><th>Sponsor</th><th>Project</th><th>Period</th></tr></thead><tbody id="pjOn">
+{''.join(f'<tr data-end="{_pend(p)}"><td>{s}</td><td>{t}<span class="pg">{g}</span></td><td>{p}</td></tr>' for s,g,t,p in PROJECTS if _pend(p)>=_YEAR)}
 </tbody></table></div>
+<div id="pjDoneBox"{'' if any(_pend(x[3])<_YEAR for x in PROJECTS) else ' hidden'}>
+<h2 style="margin-top:44px">Completed projects</h2>
+<div class="scroll" style="margin-top:18px"><table class="pj stack"><thead><tr><th>Sponsor</th><th>Project</th><th>Period</th></tr></thead><tbody id="pjDone">
+{''.join(f'<tr data-end="{_pend(p)}"><td>{s}</td><td>{t}<span class="pg">{g}</span></td><td>{p}</td></tr>' for s,g,t,p in PROJECTS if _pend(p)<_YEAR)}
+</tbody></table></div></div>
 <p class="mute" style="margin-top:14px;font-size:14px">MSIT: Ministry of Science and ICT · MOTIE: Ministry of Trade, Industry and Energy · NRF: National Research Foundation of Korea · KRICT: institutional programs.</p>
+<script>(()=>{{const y=new Date().getFullYear(),on=document.getElementById('pjOn'),dn=document.getElementById('pjDone');
+[...on.rows].forEach(r=>{{if(+r.dataset.end<y)dn.prepend(r)}});
+if(dn.rows.length)document.getElementById('pjDoneBox').hidden=false;
+const m=new Date().toLocaleString('en-US',{{month:'long',year:'numeric'}});document.getElementById('pjOnN').textContent=on.rows.length+' projects as of '+m+'.'}})()</script>
 </div></section>'''
 
 
