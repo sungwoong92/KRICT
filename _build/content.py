@@ -69,6 +69,7 @@ FACILITIES = [
 PROJECTS = [
  ('MSIT', 'KRICT core program', 'Nanocomposite materials for semiconductors and packaging in extreme environments', '2026 – 2031'),
  ('MSIT', 'KRICT core program', 'Multi-stimuli-responsive nanomaterials for physical-AI robots', '2026 – 2031'),
+ ('MOTIE', 'Materials & Components', 'All-in-one VCSEL-based deposition and etching equipment with heating rates up to 250 °C/s for 3D vertically stacked devices', '2026 – 2029'),
  ('MOTIE', 'Materials & Components', 'Process equipment for next-generation dielectrics and electrodes for sub-1 nm logic and x-nm memory', '2025 – 2030'),
  ('MOTIE', 'Materials & Components', 'High-thermal-conductivity epoxy and hardener for non-memory semiconductor packages', '2025 – 2030'),
  ('MOTIE', 'Materials & Components', 'Low-temperature inorganic thin-film encapsulation for high-reliability OLEDoS', '2025 – 2029'),
