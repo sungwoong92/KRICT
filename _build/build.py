@@ -386,7 +386,7 @@ img.av{{width:100%;height:auto;object-fit:cover;display:block}}
 <div class="pi">
 <img class="pip" src="assets/img/team/sungwoong-park-portrait.jpg" alt="Portrait of Sungwoong Park">
 <div>
-<p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Principal Investigator</p>
+<p class="kick" style="font-weight:600;color:var(--v);margin-bottom:10px">Group Leader</p>
 <h2 style="font-size:clamp(24px,2.4vw,32px)"><span class="nw">Sungwoong Park,</span> <span class="nw">Ph.D.</span></h2>
 <p class="mute" style="margin-top:8px;font-size:17px">Senior Researcher, Thin Film Materials Research Center<br>Korea Research Institute of Chemical Technology (KRICT)</p>
 <p style="margin-top:18px;max-width:62ch">Sungwoong Park has been a Senior Researcher in the Thin Film Materials Research Center at KRICT since 2024. He received his B.S. and M.S. in polymer engineering from Chonnam National University and his Ph.D. in physical chemistry from Seoul National University, followed by postdoctoral research at Seoul National University and Sungkyunkwan University. Before joining KRICT, he developed DRAM epitaxy and annealing processes at Samsung Electronics and semiconductor materials at RIST. His group uses lasers, plasma and low-temperature deposition to control how heat and matter move through thin films and composites, and links their structure to device and package performance.</p>
